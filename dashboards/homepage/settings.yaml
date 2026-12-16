@@ -1,0 +1,97 @@
+---
+# Homelab theme - see https://gethomepage.dev/configs/settings/
+title: Fortress of DOOM | Homelab
+description: Homelab command center
+
+theme: dark
+color: slate
+headerStyle: boxed
+hideVersion: true
+statusStyle: dot
+showStats: true
+useEqualHeights: true
+fiveColumns: false
+
+# Personal DOOM Slayer background, toned down so live data reads clearly
+background:
+  image: /images/doom-slayer-symbol.png
+  blur: md
+  saturate: 60
+  brightness: 50
+  opacity: 30
+
+cardBlur: md
+
+quicklaunch:
+  searchDescriptions: true
+  hideInternetSearch: false
+  showSearchSuggestions: true
+  provider: google
+
+layout:
+  # ===== OVERVIEW TAB =====
+  Live Monitoring:
+    tab: Overview
+    style: row
+    columns: 3
+    icon: mdi-pulse
+
+  Network:
+    tab: Overview
+    style: row
+    columns: 3
+    icon: mdi-lan
+
+  Calendar:
+    tab: Overview
+    style: row
+    columns: 2
+    icon: mdi-calendar
+
+  # ===== MEDIA TAB =====
+  Media:
+    tab: Media
+    style: row
+    columns: 3
+    icon: mdi-play-network
+
+  # ===== HOMELAB TAB =====
+  Homelab:
+    tab: Homelab
+    style: row
+    columns: 3
+    icon: mdi-server-network
+
+  Windows Server:
+    tab: Homelab
+    style: row
+    columns: 2
+    icon: mdi-microsoft-windows
+
+  # ===== GAMES TAB =====
+  Game Servers:
+    tab: Game Servers
+    style: row
+    columns: 2
+    icon: mdi-controller
+
+  Life Style:
+    tab: Apps
+    style: row
+    columns: 2
+    icon: mdi-food
+
+  # ===== DEV TAB =====
+  Development:
+    tab: Dev
+    style: row
+    columns: 2
+    icon: mdi-code-braces
+
+  Professional:
+    tab: Dev
+    style: row
+    columns: 2
+    icon: mdi-briefcase
+
+customCSS: /config/custom.css

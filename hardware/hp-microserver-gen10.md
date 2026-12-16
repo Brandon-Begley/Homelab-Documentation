@@ -1,6 +1,6 @@
 # HP ProLiant MicroServer Gen10
 
-The HP ProLiant MicroServer Gen10 serves as a dedicated NAS/storage server in the homelab, running Proxmox VE with a TrueNAS virtual machine for centralized storage.
+The HP ProLiant MicroServer Gen10 is the homelab's storage server. It runs Proxmox VE with a TrueNAS virtual machine for centralized storage, plus the core home services (DNS, remote access, monitoring, Home Assistant).
 
 ---
 
@@ -19,11 +19,11 @@ The HP ProLiant MicroServer Gen10 serves as a dedicated NAS/storage server in th
 
 ## Role in Homelab
 
-The MicroServer Gen10 is dedicated to storage duties:
+The MicroServer Gen10 started out dedicated to storage. Today it also runs the always-on core services:
 
-- Hosts a TrueNAS virtual machine for centralized NAS services
-- Provides shared storage accessible by other hosts and services
-- Offloads storage workloads from the primary Proxmox node
+- It hosts a TrueNAS virtual machine for centralized NAS services.
+- It provides shared storage to other hosts and services.
+- It runs Home Assistant OS, AdGuard Home (DNS), Tailscale, Uptime Kuma, Homepage, Fitness Hub and family apps. See [MoServer node](../virtualization/moserver.md).
 
 ---
 

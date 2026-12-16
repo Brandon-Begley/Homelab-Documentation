@@ -1,0 +1,35 @@
+---
+# Info bar: greeting, clock, weather, this host's resources, search
+- greeting:
+    text_size: xl
+    text: "Welcome back"
+
+- datetime:
+    text_size: l
+    format:
+      dateStyle: full
+      timeStyle: short
+      hour12: true
+
+- openmeteo:
+    label: Home
+    latitude: 0.000  # set yours
+    longitude: 0.000  # set yours
+    timezone: America/Indianapolis
+    units: imperial
+    cache: 5
+    format:
+      maximumFractionDigits: 0
+
+- resources:
+    label: Homepage LXC
+    cpu: true
+    memory: true
+    disk: /
+    uptime: true
+    expanded: true
+
+- search:
+    provider: google
+    target: _blank
+    focus: false
