@@ -1,0 +1,14 @@
+[Unit]
+Description=Publish sanitized homelab status snapshot to GitHub Gist
+After=network-online.target uptime-kuma.service
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+EnvironmentFile=/etc/homelab-status.env
+ExecStart=/usr/bin/node /opt/homelab-status/status-push.js
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+ReadOnlyPaths=/opt/uptime-kuma

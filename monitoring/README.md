@@ -42,6 +42,8 @@ Notes:
 | HA sensors (`*_status`, `*_response_time`) | Status dots and "X down" counters on the displays |
 | Homepage widget | Up/down summary |
 
+A sanitized subset (Network and Servers) is published every 5 minutes to the [public status page](public-status/README.md).
+
 Before a patch window, add a **Maintenance** window in Kuma so the planned restarts don't flood the alerts.
 
 ## n8n Operational Reports

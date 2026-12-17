@@ -6,6 +6,7 @@ Notable changes, newest first. Incidents are linked where a change was a respons
 
 | Date | Area | Change |
 |------|------|--------|
+| 12-17 | Monitoring | [Public status page](../monitoring/public-status/README.md): Kuma snapshot pushed to a Gist every 5 minutes, shown on the resume site |
 | 12-16 | Docs | Home Assistant section added (family and baby, fitness, displays). VLAN IDs corrected to 2/3/4/5. Diagram redrawn |
 | 12-16 | Network | Confirmed Plex is the only port forward (qBittorrent forward off) |
 | 12-16 | Docs | Docs restructured into Architecture / Reference / Operations. Guest placement corrected from the live inventory |
