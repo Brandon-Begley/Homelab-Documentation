@@ -1,6 +1,6 @@
 # Design Decisions
 
-> Short decision records: the choice, the reasons for it, and what it costs. Each one gives the context so it can be revisited when that context changes.
+Short decision records: the choice, the reasons for it, and what it costs. Each one gives the context so it can be revisited when that context changes.
 
 | # | Decision | Status |
 |---|----------|--------|
@@ -16,11 +16,9 @@
 | [DD-10](#dd-10-one-domain-controller) | One domain controller | Active |
 | [DD-11](#dd-11-detect-image-updates-never-auto-pull) | Detect image updates, never auto-pull | Active |
 
----
-
 ### DD-01 Proxmox as the hypervisor
 - **Why:** it runs both VMs and LXC containers, supports clustering and snapshots, and has a full REST API with fine-grained roles. That last point lets automation run on audit-only tokens. It is widely used in homelabs and small businesses.
-- **Cost:** with no subscription, the enterprise repos have to be swapped for `pve-no-subscription`. Getting this wrong breaks `apt`. See [Incidents → repository audit](../operations/incidents.md#2026-12-03--proxmox-repository-audit).
+- **Cost:** with no subscription, the enterprise repos have to be swapped for `pve-no-subscription`. Getting this wrong breaks `apt`. See [Incidents → repository audit](../operations/incidents.md#2026-12-03-proxmox-repository-audit).
 
 ### DD-02 LXC first, VMs only when needed
 | Use case | Choice | Reason |
@@ -32,7 +30,7 @@
 
 ### DD-03 TrueNAS as a VM with disk passthrough
 - **Why:** ZFS needs direct control of the disks (SMART data, write cache). Running it as a VM keeps the box useful for other guests.
-- **Cost:** TrueNAS is pinned to MoServer, because its disks are attached there by ID. It can't move to another node, and its RAM is fixed. It was the first guest the OOM killer chose in the [2026-12-03 incident](../operations/incidents.md#2026-12-03--moserver-out-of-memory).
+- **Cost:** TrueNAS is pinned to MoServer, because its disks are attached there by ID. It can't move to another node, and its RAM is fixed. It was the first guest the OOM killer chose in the [2026-12-03 incident](../operations/incidents.md#2026-12-03-moserver-out-of-memory).
 
 ### DD-04 Core home services on MoServer
 - **Why:** DNS, remote access, uptime checks and Home Assistant must survive problems elsewhere. Death-Star's network runs through a docked laptop's USB NIC, which has dropped out before.

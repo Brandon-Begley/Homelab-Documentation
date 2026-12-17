@@ -1,13 +1,13 @@
 # automation-pi
 
-> A Raspberry Pi 4 outside the Proxmox cluster. It runs automation and network boot, so reporting and PXE keep working when a node is down.
+A Raspberry Pi 4 outside the Proxmox cluster. It runs automation and network boot, so reporting and PXE keep working when a node is down.
 
-| | |
+| Item | Detail |
 |---|---|
-| **Hardware** | Raspberry Pi 4 (4 GB), wired Ethernet |
-| **OS** | Raspberry Pi OS Lite 64-bit |
-| **Runs** | Docker, with two **separate** Compose projects |
-| **Access** | Tailscale Serve only (tailnet) |
+| Hardware | Raspberry Pi 4 (4 GB), wired Ethernet |
+| OS | Raspberry Pi OS Lite 64-bit |
+| Runs | Docker, with two **separate** Compose projects |
+| Access | Tailscale Serve only (tailnet) |
 
 ## Services
 

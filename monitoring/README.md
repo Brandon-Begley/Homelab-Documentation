@@ -1,6 +1,6 @@
 # Monitoring & Alerting
 
-> Four layers: **metrics** (Prometheus + Grafana), **availability** (Uptime Kuma), **operational reports** (n8n) and an **AI health watch** (Rocky).
+Four layers: **metrics** (Prometheus + Grafana), **availability** (Uptime Kuma), **operational reports** (n8n) and an **AI health watch** (Rocky).
 
 | Layer | Tool | Runs on | Alerts to |
 |-------|------|---------|-----------|
@@ -9,9 +9,7 @@
 | Reports | n8n | automation-pi | Discord |
 | Health watch | Rocky | Death-Star | Phone (via HA) |
 
-The flow diagram is on [Architecture → Monitoring and Alert Flow](../architecture/README.md#monitoring-and-alert-flow).
-
----
+How data and alerts flow between these tools is summarized in [Architecture](../architecture/README.md#monitoring-and-alerts).
 
 ## Prometheus + Grafana
 
@@ -31,8 +29,6 @@ Notes:
 - The Flex Mini has no SNMP.
 - Death-Star's node_exporter runs in Docker, so its network metrics show the container's interface, not the host NIC.
 
----
-
 ## Uptime Kuma
 
 - About 33 service monitors in groups **Network · Servers · Home · Media · Apps · Monitoring**, all on the public status page.
@@ -48,8 +44,6 @@ Notes:
 
 Before a patch window, add a **Maintenance** window in Kuma so the planned restarts don't flood the alerts.
 
----
-
 ## n8n Operational Reports
 
 | Report | Schedule | Alerts on |
@@ -62,9 +56,7 @@ Before a patch window, add a **Maintenance** window in Kuma so the planned resta
 
 Details: [Automation](../automation/README.md)
 
----
-
-## Rocky — AI Health Watch
+## Rocky: AI Health Watch
 
 A **monitor-only** script on [Rocky](../services/rocky-ai-agent.md), using its **own read-only** credentials.
 
@@ -80,8 +72,6 @@ A **monitor-only** script on [Rocky](../services/rocky-ai-agent.md), using its *
 - A problem must show up on **2 runs in a row** before it alerts.
 - The AI agent runs only when state **changes**.
 - There's a **morning report** daily at 08:00.
-
----
 
 ## Alert Hygiene
 

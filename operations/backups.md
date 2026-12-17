@@ -1,6 +1,6 @@
 # Backups
 
-> The current backup state, stated honestly: the most important guests are covered nightly with off-node copies, but a proper backup target for everything else hasn't been chosen yet.
+The current backup state, stated honestly: the most important guests are covered nightly with off-node copies, but a proper backup target for everything else hasn't been chosen yet.
 
 ## Coverage
 
@@ -12,25 +12,7 @@
 | Vaultwarden (127) | SQLite `.backup` 02:30, keep 14 | `vaultwarden-nightly` 03:15, keep 7 | Copied to MoServer 03:45, keeps 7 |
 | Everything else | — | Deferred | — |
 
-```mermaid
-gantt
-    title Nightly backup timeline
-    dateFormat HH:mm
-    axisFormat %H:%M
-    section In-app
-    Vaultwarden SQLite     :02:30, 10m
-    Fitness Hub DB dump    :02:45, 10m
-    section Proxmox
-    ha-nightly (119,124,126) :03:00, 20m
-    vaultwarden-nightly      :03:15, 10m
-    section Off-node
-    Vaultwarden → MoServer   :03:45, 10m
-    HA dumps → Hogwarts      :04:30, 15m
-```
-
 Proxmox jobs use **zstd** compression and **snapshot** mode.
-
----
 
 ## Auditing
 

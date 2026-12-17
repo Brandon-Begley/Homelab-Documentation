@@ -1,15 +1,13 @@
 # Hogwarts
 
-> The media and metrics node. It also runs several Docker-based apps.
+The media and metrics node. It also runs several Docker-based apps.
 
-| | |
+| Item | Detail |
 |---|---|
-| **Hypervisor** | Proxmox VE 9.1 (cluster member) |
-| **Network** | VLAN 20 |
-| **Role** | Media, metrics, Docker apps |
-| **Monitoring** | node_exporter → Prometheus · Uptime Kuma · weekly update report |
-
----
+| Hypervisor | Proxmox VE 9.1 (cluster member) |
+| Network | VLAN 2 |
+| Role | Media, metrics, Docker apps |
+| Monitoring | node_exporter → Prometheus · Uptime Kuma · weekly update report |
 
 ## Guests
 

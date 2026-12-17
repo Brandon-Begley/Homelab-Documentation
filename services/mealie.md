@@ -1,14 +1,12 @@
 # Mealie
 
-> A self-hosted recipe manager and meal planner. It drives the family's dinner plans and shopping lists.
+A self-hosted recipe manager and meal planner. It drives the family's dinner plans and shopping lists.
 
-| | |
+| Item | Detail |
 |---|---|
-| **Runs on** | LXC `mealie` (CT 108) on [Hogwarts](../compute/hogwarts.md) |
-| **Install** | **Native** (systemd service + local PostgreSQL), not Docker |
-| **Version** | 3.9 |
-
----
+| Runs on | LXC `mealie` (CT 108) on [Hogwarts](../compute/hogwarts.md) |
+| Install | **Native** (systemd service + local PostgreSQL), not Docker |
+| Version | 3.9 |
 
 ## Integrations
 

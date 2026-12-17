@@ -1,26 +1,24 @@
-# Rocky — Self-Hosted AI Agent
+# Rocky: Self-Hosted AI Agent
 
-> **Hermes Agent** (Nous Research) running as "Rocky". It is the house's voice assistant, a Discord bot and a homelab watchdog.
+**Hermes Agent** (Nous Research) running as "Rocky". It is the house's voice assistant, a Discord bot and a homelab watchdog.
 
-| | |
+| Item | Detail |
 |---|---|
-| **Runs on** | LXC `mo-ai` (CT 117, Ubuntu 24.04) on [Death-Star](../compute/death-star.md) |
-| **Interfaces** | Home Assistant Assist · Echo Show voice · Discord · phone notifications |
-| **Persona / memory** | Shared across every channel |
-| **Exposure** | APIs firewalled to loopback and the Home Assistant host only |
-
----
+| Runs on | LXC `mo-ai` (CT 117, Ubuntu 24.04) on [Death-Star](../compute/death-star.md) |
+| Interfaces | Home Assistant Assist · Echo Show voice · Discord · phone notifications |
+| Persona / memory | Shared across every channel |
+| Exposure | APIs firewalled to loopback and the Home Assistant host only |
 
 ## What Rocky Does
 
 | Function | How |
 |----------|-----|
-| **Conversation agent** | Home Assistant's preferred Assist pipeline calls Rocky through an OpenAI-compatible API |
-| **Speech-to-text** | `hermes-audio-api` plugin: `/v1/audio/transcriptions`, backed by **local faster-whisper** (`base`) |
-| **Text-to-speech** | The same plugin: `/v1/audio/speech`, backed by **Edge TTS** (free) |
-| **Home Assistant tools** | Reads and controls HA with its own long-lived token. Watches the front-door sensor for events |
-| **Discord bot** | The same persona and memory in Discord |
-| **Health watch** | Checks Proxmox, UniFi, Prometheus, Kuma and HA every 5 min. See [Monitoring](../monitoring/README.md#rocky--ai-health-watch) |
+| Conversation agent | Home Assistant's preferred Assist pipeline calls Rocky through an OpenAI-compatible API |
+| Speech-to-text | `hermes-audio-api` plugin: `/v1/audio/transcriptions`, backed by **local faster-whisper** (`base`) |
+| Text-to-speech | The same plugin: `/v1/audio/speech`, backed by **Edge TTS** (free) |
+| Home Assistant tools | Reads and controls HA with its own long-lived token. Watches the front-door sensor for events |
+| Discord bot | The same persona and memory in Discord |
+| Health watch | Checks Proxmox, UniFi, Prometheus, Kuma and HA every 5 min. See [Monitoring](../monitoring/README.md#rocky-ai-health-watch) |
 
 The voice pipeline is **fully self-hosted, with no subscription or per-use cost**. See [DD-09](../architecture/design-decisions.md#dd-09-a-fully-self-hosted-voice-assistant).
 

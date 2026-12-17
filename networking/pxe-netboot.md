@@ -1,28 +1,18 @@
-# PXE Network Boot — netboot.xyz
+# PXE Network Boot: netboot.xyz
 
-> Machines on the Homelab VLAN can network-boot into [netboot.xyz](https://netboot.xyz) for OS installers and rescue tools, with no USB stick.
+Machines on the Homelab VLAN can network-boot into [netboot.xyz](https://netboot.xyz) for OS installers and rescue tools, with no USB stick.
 
-| | |
+| Item | Detail |
 |---|---|
-| **Server** | `netbootxyz` container on [automation-pi](../compute/automation-pi.md) (image and menu versions pinned) |
-| **DHCP** | UDM Pro, options 66/67, Homelab VLAN only |
-| **Status** | UEFI boot ✅ · Secure Boot chain ⚠️ partly verified |
-
----
+| Server | `netbootxyz` container on [automation-pi](../compute/automation-pi.md) (image and menu versions pinned) |
+| DHCP | UDM Pro, options 66/67, Homelab VLAN only |
+| Status | UEFI boot works; Secure Boot chain partly verified |
 
 ## Architecture
 
-```mermaid
-sequenceDiagram
-    participant C as Client (UEFI)
-    participant U as UDM Pro (DHCP)
-    participant P as automation-pi (TFTP)
-    C->>U: DHCP discover
-    U-->>C: IP + option 66 (TFTP server) + 67 (boot file)
-    C->>P: TFTP fetch boot file
-    P-->>C: iPXE (or signed shim for Secure Boot)
-    C->>P: load netboot.xyz menu
-```
+1. The client asks for an IP. The UDM Pro answers with the TFTP server (option 66) and the boot file (option 67).
+2. The client downloads iPXE from the Pi over TFTP (the signed shim on Secure Boot machines).
+3. iPXE loads the netboot.xyz menu from the Pi.
 
 Design rules:
 - The UDM Pro stays the **only DHCP server**. The container's dnsmasq has DHCP and DNS turned off.
@@ -35,8 +25,6 @@ Design rules:
 - For Secure Boot clients, the DHCP filename is the **signed shim**: `secureboot-x86_64/ipxe-shim.efi`.
 - **Gotcha:** the shim looks for `ipxe.efi` and `autoexec.ipxe` at the **TFTP root**. A small script on the Pi puts them there.
 
----
-
 ## Testing
 
 The rollout was staged like a production change:
@@ -46,8 +34,8 @@ The rollout was staged like a production change:
 
 | Test | Result |
 |------|--------|
-| UEFI network boot → netboot.xyz menu | ✅ Pass |
-| Secure Boot chain | ⚠️ The fix is in place, but the Proxmox VM has no PXE entry with Secure Boot on. To verify on a physical PC |
+| UEFI network boot → netboot.xyz menu | Pass |
+| Secure Boot chain | The fix is in place, but the Proxmox VM has no PXE entry with Secure Boot on. To verify on a physical PC |
 
 **Decision:** Network Boot stays on for the Homelab VLAN.
 

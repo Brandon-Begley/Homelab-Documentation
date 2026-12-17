@@ -1,14 +1,12 @@
 # Immich
 
-> Self-hosted photo and video backup. It also supplies the rotating family photos on the smart displays.
+Self-hosted photo and video backup. It also supplies the rotating family photos on the smart displays.
 
-| | |
+| Item | Detail |
 |---|---|
-| **Runs on** | LXC `immich` (CT 110) on [Death-Star](../compute/death-star.md) |
-| **Install** | Native (not Docker) |
-| **Acceleration** | GPU via `/dev/dri` passthrough |
-
----
+| Runs on | LXC `immich` (CT 110) on [Death-Star](../compute/death-star.md) |
+| Install | Native (not Docker) |
+| Acceleration | GPU via `/dev/dri` passthrough |
 
 ## Usage
 

@@ -1,15 +1,13 @@
-# Remote Access — Tailscale
+# Remote Access: Tailscale
 
-> Remote access uses Tailscale, a WireGuard-based mesh VPN. No admin interface is port-forwarded on the gateway.
+Remote access uses Tailscale, a WireGuard-based mesh VPN. No admin interface is port-forwarded on the gateway.
 
-| | |
+| Item | Detail |
 |---|---|
-| **Subnet router** | LXC `tailscale` (CT 123) on MoServer: routes to all 4 VLANs, plus an exit node |
-| **Per-app HTTPS** | Tailscale Serve inside app containers and on automation-pi |
-| **Tailnet DNS** | AdGuard Home, MagicDNS on |
-| **Fallback** | UniFi Teleport |
-
----
+| Subnet router | LXC `tailscale` (CT 123) on MoServer: routes to all 4 VLANs, plus an exit node |
+| Per-app HTTPS | Tailscale Serve inside app containers and on automation-pi |
+| Tailnet DNS | AdGuard Home, MagicDNS on |
+| Fallback | UniFi Teleport |
 
 ## Subnet Router and Exit Node
 
@@ -30,8 +28,6 @@ These apps run their own `tailscaled` and get HTTPS with a real certificate, rea
 | n8n, netboot.xyz admin | Serve on [automation-pi](../compute/automation-pi.md). Both apps listen on localhost only |
 
 **Why Serve for n8n:** n8n holds API credentials for UniFi, Proxmox and Discord, so it must never be reachable from the LAN at large. Binding it to `127.0.0.1` and letting Serve handle HTTPS gives a valid certificate and identity-based access without opening a port.
-
----
 
 ## Retired
 

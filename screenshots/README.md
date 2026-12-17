@@ -1,6 +1,6 @@
 # Screenshots
 
-> Images referenced from the docs. Planned:
+Images referenced from the docs. Planned:
 
 - [ ] Homepage dashboard (Overview tab)
 - [ ] Grafana "Homelab Overview"

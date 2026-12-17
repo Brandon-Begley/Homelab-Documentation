@@ -1,15 +1,13 @@
-# DNS — AdGuard Home
+# DNS: AdGuard Home
 
-> AdGuard Home is the DNS server and ad blocker for every VLAN and for the tailnet.
+AdGuard Home is the DNS server and ad blocker for every VLAN and for the tailnet.
 
-| | |
+| Item | Detail |
 |---|---|
-| **Runs on** | LXC `adguard` (CT 121) on MoServer |
-| **Replaced** | Pi-hole (retired 2026-11-28) |
-| **Used by** | All 4 VLANs (DHCP DNS 1), the tailnet, every container |
-| **Monitored by** | Uptime Kuma, Homepage widget, Home Assistant integration |
-
----
+| Runs on | LXC `adguard` (CT 121) on MoServer |
+| Replaced | Pi-hole (retired 2026-11-28) |
+| Used by | All 4 VLANs (DHCP DNS 1), the tailnet, every container |
+| Monitored by | Uptime Kuma, Homepage widget, Home Assistant integration |
 
 ## Configuration
 
@@ -34,8 +32,6 @@
 - **Homepage:** queries, blocked count and latency.
 - **Home Assistant:** blocked %, query count and average response time, plus a protection on/off switch.
 - **Uptime Kuma:** monitors the DNS service and alerts if it goes down.
-
----
 
 ## History
 

@@ -1,6 +1,6 @@
 # Operations
 
-> How the lab is run day to day: patching, backups, incidents, and the list of known issues.
+How the lab is run day to day: patching, backups, incidents, and the list of known issues.
 
 | Page | Use it for |
 |------|-----------|

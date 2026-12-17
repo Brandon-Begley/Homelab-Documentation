@@ -1,26 +1,24 @@
 # Fitness Hub
 
-> A **self-built** powerlifting and nutrition app that works alongside the Hevy workout app. Designed, built and deployed from a 25-section spec.
+A **self-built** powerlifting and nutrition app that works alongside the Hevy workout app. Designed, built and deployed from a 25-section spec.
 
-| | |
+| Item | Detail |
 |---|---|
-| **Runs on** | LXC `fitnesshub` (CT 126, Docker) on [MoServer](../compute/moserver.md) |
-| **Stack** | FastAPI (API + worker) · React PWA · Postgres 16 · Grafana 13 (Compose profile) |
-| **Access** | HTTPS via Tailscale Serve (tailnet only) |
-| **Version** | v0.12 (December 2026), 110+ automated tests |
-
----
+| Runs on | LXC `fitnesshub` (CT 126, Docker) on [MoServer](../compute/moserver.md) |
+| Stack | FastAPI (API + worker) · React PWA · Postgres 16 · Grafana 13 (Compose profile) |
+| Access | HTTPS via Tailscale Serve (tailnet only) |
+| Version | v0.12 (December 2026), 110+ automated tests |
 
 ## Features
 
 | Area | Highlights |
 |------|-----------|
-| **Training** | Hevy sync engine, history, PRs, exercise analytics, workout comparison, training load |
-| **Powerlifting** | Squat/bench/deadlift totals with DOTS, meet planner with attempt selection, plate/%/RPE tools, weight-class pacing |
-| **Planning** | Goals and milestones, training blocks, weekly plan and adherence |
-| **Nutrition** | Cronometer auto-pull (free tier), Apple Health Shortcut as a backup, daily/weekly reviews, coaching targets, habits |
-| **Meals** | Weekly meal-plan drafts and recipe suggestions from [Mealie](mealie.md). Nothing is written back until a draft is accepted |
-| **Reports** | Week/month/year/block reports and comparisons, data export, Grafana dashboards on a read-only DB role |
+| Training | Hevy sync engine, history, PRs, exercise analytics, workout comparison, training load |
+| Powerlifting | Squat/bench/deadlift totals with DOTS, meet planner with attempt selection, plate/%/RPE tools, weight-class pacing |
+| Planning | Goals and milestones, training blocks, weekly plan and adherence |
+| Nutrition | Cronometer auto-pull (free tier), Apple Health Shortcut as a backup, daily/weekly reviews, coaching targets, habits |
+| Meals | Weekly meal-plan drafts and recipe suggestions from [Mealie](mealie.md). Nothing is written back until a draft is accepted |
+| Reports | Week/month/year/block reports and comparisons, data export, Grafana dashboards on a read-only DB role |
 
 ## Home Assistant Integration
 

@@ -1,6 +1,6 @@
 # Docker
 
-> Docker runs **inside LXC containers**, with stacks managed by [Dockge](https://github.com/louislam/dockge). The automation-pi runs Docker directly.
+Docker runs **inside LXC containers**, with stacks managed by [Dockge](https://github.com/louislam/dockge). The automation-pi runs Docker directly.
 
 ## When Docker vs Native vs VM
 
@@ -9,8 +9,6 @@
 | LXC, native install | One service with a good installer | Immich, Mealie, AdGuard, Uptime Kuma, Homepage |
 | Docker in LXC (Dockge) | Multi-container apps that ship Compose files | *arr stack, Ryot, Fitness Hub, Vaultwarden, Baby Buddy |
 | VM | Appliance OSes and Windows | Home Assistant OS, TrueNAS, OMV, DC01 |
-
----
 
 ## Image Inventory
 
@@ -34,7 +32,7 @@ From the weekly Docker image check (2026-12-16): **22 apps across 5 containers +
 | **fitnesshub** (MoServer) | api / worker / web | `fitnesshub/*` | Built locally |
 | | db | `postgres:16-alpine` | Database |
 | | Grafana | `grafana/grafana-oss:13.0.2` | Pinned |
-| **automation-pi** | n8n | `n8nio/n8n:3.6.4` | Pinned |
+| automation-pi | n8n | `n8nio/n8n:3.6.4` | Pinned |
 | | netboot.xyz | `ghcr.io/netbootxyz/netbootxyz` | Pinned |
 
 ### Report Status Meanings
@@ -46,8 +44,6 @@ From the weekly Docker image check (2026-12-16): **22 apps across 5 containers +
 | `local` | Built locally, nothing to compare |
 | `pinned` | Pinned to a digest |
 | `unknown` | Registry unreachable or private image |
-
----
 
 ## Update Practice
 

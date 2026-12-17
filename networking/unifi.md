@@ -1,10 +1,8 @@
 # UniFi
 
-> The UniFi Network application on the UDM Pro runs the gateway, switch and Wi-Fi.
+The UniFi Network application on the UDM Pro runs the gateway, switch and Wi-Fi.
 
-**On this page:** [Devices](#devices) · [Wi-Fi](#wi-fi) · [Security Settings](#security-settings-cybersecure) · [DHCP](#dhcp) · [API Access](#api-access-read-only) · [Audit](#audit-2026-11-28) · [Lessons](#lessons-learned)
-
----
+On this page: [Devices](#devices) · [Wi-Fi](#wi-fi) · [Security Settings](#security-settings-cybersecure) · [DHCP](#dhcp) · [API Access](#api-access-read-only) · [Audit](#audit-2026-11-28) · [Lessons](#lessons-learned)
 
 ## Devices
 
@@ -15,8 +13,6 @@
 | UniFi U7 Lite | Wi-Fi 7 access point (on a PoE injector) |
 
 Baseline on 2026-12-16 (from the n8n inventory): **3 UniFi devices, 23 wired clients, 16 wireless clients.**
-
----
 
 ## Wi-Fi
 
@@ -40,8 +36,6 @@ Baseline on 2026-12-16 (from the n8n inventory): **3 UniFi devices, 23 wired cli
 - DHCP DNS: AdGuard first, the VLAN's gateway second. See [DNS](dns.md).
 - **Network Boot** (options 66/67) is on for the Homelab VLAN only. See [PXE](pxe-netboot.md).
 
----
-
 ## API Access (Read-Only)
 
 | Consumer | Reads | How often |
@@ -52,8 +46,6 @@ Baseline on 2026-12-16 (from the n8n inventory): **3 UniFi devices, 23 wired cli
 | Rocky health watch | Device state and WAN, with its own key and a GET-only script | Every 5 min |
 
 Inventory alerts fire on **new clients** or **gear changes**. A client that disappears doesn't alert, because phones and laptops would make that noise constantly.
-
----
 
 ## Audit (2026-11-28)
 
@@ -71,8 +63,6 @@ A full read-only audit through the API came first. Every fix after it was made w
 | RX errors on one UDM port | Cable swap pending ([Open Items](../operations/open-items.md)) |
 
 **Result:** all 29 post-change checks passed.
-
----
 
 ## Lessons Learned
 

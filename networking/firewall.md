@@ -1,8 +1,6 @@
 # Firewall
 
-> Firewalling happens in two layers: **zone-based inter-VLAN policy** on the UDM Pro, and **host-level rules** on services that expose an API.
-
----
+Firewalling happens in two layers: **zone-based inter-VLAN policy** on the UDM Pro, and **host-level rules** on services that expose an API.
 
 ## Inter-VLAN Policy (UDM Pro)
 
@@ -29,8 +27,6 @@ Until 2026-11-28, every VLAN sat in one "Internal" zone, so the VLANs didn't rea
 
 **Example in practice:** the Echo Show displays are on IoT. They can reach Home Assistant, but not the photo server, the media server's poster images or the AI agent. So every image they show is **proxied through Home Assistant**, instead of opening more holes.
 
----
-
 ## Host-Level Firewalls
 
 | Host | Rule |
@@ -39,8 +35,6 @@ Until 2026-11-28, every VLAN sat in one "Internal" zone, so the VLANs didn't rea
 | Proxmox nodes (SSH) | Automation keys are locked down with `from=` (automation-pi only), `command=` (one script) and `restrict`. See [Patching → SSH key design](../operations/patching.md#ssh-key-design) |
 | automation-pi | n8n and the netboot.xyz admin UI listen on localhost only and are published through Tailscale Serve. TFTP is bound to the LAN IP |
 | App containers | Vaultwarden, Fitness Hub and others bind to localhost or the tailnet. See [Remote Access](remote-access.md) |
-
----
 
 ## Planned
 

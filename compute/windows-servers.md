@@ -1,13 +1,11 @@
 # Windows Servers
 
-> Active Directory and DNS for the lab domain, plus a Windows 11 client to test against.
+Active Directory and DNS for the lab domain, plus a Windows 11 client to test against.
 
 | Name | Host | Type | Role |
 |------|------|------|------|
 | Win-Serv-DC01 | Death-Star (VM 103) | Windows Server | Domain controller: AD DS, DNS |
 | Win11 | Death-Star (VM 101) | Windows 11 | Domain-joinable client, PXE test target |
-
----
 
 ## DC02 (retired 2026-12-04)
 

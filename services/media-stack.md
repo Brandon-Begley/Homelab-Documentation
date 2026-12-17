@@ -1,14 +1,12 @@
 # Media Stack
 
-> Plex and the *arr automation stack in Docker, plus Tautulli for statistics.
+Plex and the *arr automation stack in Docker, plus Tautulli for statistics.
 
-| | |
+| Item | Detail |
 |---|---|
-| **Runs on** | LXC `plex` (CT 105, Docker via Dockge) and LXC `tautulli` (CT 102) on [Hogwarts](../compute/hogwarts.md) |
-| **Storage** | Media libraries on network storage (TrueNAS NFS) |
-| **Requests** | Seerr |
-
----
+| Runs on | LXC `plex` (CT 105, Docker via Dockge) and LXC `tautulli` (CT 102) on [Hogwarts](../compute/hogwarts.md) |
+| Storage | Media libraries on network storage (TrueNAS NFS) |
+| Requests | Seerr |
 
 ## Apps
 
@@ -31,8 +29,6 @@ Tracks Plex activity and history. It feeds:
 - the **"Watch Next"** poster banner on the Echo Show 8, filtered to movies and TV, with titles drawn onto each poster server-side.
 
 The container is still on **Debian 12**. Its OS upgrade is tracked separately from routine patching.
-
----
 
 ## Operations
 

@@ -1,15 +1,13 @@
 # MoServer
 
-> The storage node, and home of the "always-on" services: DNS, remote access, uptime monitoring, Home Assistant and the dashboard.
+The storage node, and home of the "always-on" services: DNS, remote access, uptime monitoring, Home Assistant and the dashboard.
 
-| | |
+| Item | Detail |
 |---|---|
-| **Hardware** | [HP ProLiant MicroServer Gen10](../hardware/README.md#hp-proliant-microserver-gen10-moserver), 16 GB RAM |
-| **Hypervisor** | Proxmox VE 9.1.1 (cluster member) |
-| **Network** | VLAN 20 |
-| **Role** | Storage + core home services |
-
----
+| Hardware | [HP ProLiant MicroServer Gen10](../hardware/README.md#hp-proliant-microserver-gen10-moserver), 16 GB RAM |
+| Hypervisor | Proxmox VE 9.1.1 (cluster member) |
+| Network | VLAN 2 |
+| Role | Storage + core home services |
 
 ## Guests
 
@@ -24,12 +22,9 @@
 | 124 | family-apps | LXC (Docker) | Baby Buddy. See [Home Assistant → Family](../services/home-assistant.md#family-baby-buddy) |
 | 126 | Fitness Hub | LXC (Docker) | [Fitness Hub](../services/fitness-hub.md) |
 
----
-
 ## Capacity
 
-> [!IMPORTANT]
-> 16 GB is the tightest budget in the cluster. TrueNAS alone takes 8 GB, fixed (ballooning off). Overcommitting this host caused the [2026-12-03 OOM incident](../operations/incidents.md#2026-12-03--moserver-out-of-memory).
+Important: 16 GB is the tightest budget in the cluster. TrueNAS alone takes 8 GB, fixed (ballooning off). Overcommitting this host caused the [2026-12-03 OOM incident](../operations/incidents.md#2026-12-03-moserver-out-of-memory).
 
 Since then, the Windows DC, modysseus and PegaProx have moved off.
 

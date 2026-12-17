@@ -1,41 +1,33 @@
 # VLAN Design
 
-> The network is split by trust level instead of being one flat network, the same way a real business network would be.
-
-**Goals:** separate trust levels · limit lateral movement · keep the infrastructure organized · get hands-on practice with enterprise network design.
-
----
+The network is split into VLANs by trust level instead of being one flat network. The goals are to keep untrusted devices away from servers and network gear, limit lateral movement, and get hands-on practice with a business-style network design.
 
 ## Overview
 
-| VLAN | Name | Subnet | Trust | Holds |
-|-----:|------|--------|-------|-------|
-| 10 | Management | 10.0.10.0/24 | Highest | UDM Pro, switch, access point |
-| 20 | Homelab / Servers | 10.0.20.0/24 | High | Proxmox nodes, VMs, containers, automation-pi |
-| 30 | IoT Devices | 10.0.30.0/24 | **Untrusted** | Lights, plugs, cameras, TVs, Echo Shows, BT proxy |
-| 40 | LAN / Trusted | 10.0.40.0/24 | Normal | PCs, laptops, phones, printers |
+| VLAN ID | Name | Subnet | Trust | Holds |
+|--------:|------|--------|-------|-------|
+| 2 | Homelab / Servers | 10.0.20.0/24 | High | Proxmox nodes, VMs, containers, automation-pi |
+| 3 | Management | 10.0.10.0/24 | Highest | UDM Pro, switch, access point |
+| 4 | IoT | 10.0.30.0/24 | Untrusted | Lights, plugs, cameras, TVs, Echo Shows, BT proxy |
+| 5 | LAN / Trusted | 10.0.40.0/24 | Normal | PCs, laptops, phones, printers |
 
-The UDM Pro is the gateway and firewall for every VLAN.
-
----
+The VLAN IDs don't match the third octet of the subnets: VLAN 2 is 10.0.20.0/24, not 10.0.2.0/24. The UDM Pro is the gateway and firewall for every VLAN.
 
 ## Each VLAN
 
-### VLAN 10 — Management
-- Network infrastructure only. Isolated from user devices, and reachable for administration only.
-- It exists to shrink the attack surface of the gear that runs everything else.
-
-### VLAN 20 — Homelab / Servers
-- The backbone: Proxmox, Docker hosts, Home Assistant, the domain controller, media and game servers.
+### VLAN 2: Homelab / Servers
+- Proxmox, Docker hosts, Home Assistant, the domain controller, media and game servers.
 - Reachable from LAN / Trusted. Access to Management is restricted.
 
-### VLAN 30 — IoT
-- Treated as **untrusted**. IoT devices get internet access plus a short allow list (DNS, Home Assistant, the media server port, game streaming). See [Firewall → IoT Zone](firewall.md#iot-zone).
+### VLAN 3: Management
+- Network gear only: the UDM Pro, the switch and the access point. Kept away from user devices and used only for administration.
+- This shrinks the attack surface of the gear everything else depends on.
 
-### VLAN 40 — LAN / Trusted
+### VLAN 4: IoT
+- Treated as untrusted. IoT devices get internet access plus a short allow list: DNS, Home Assistant, the media server port and game streaming. See [Firewall](firewall.md#iot-zone).
+
+### VLAN 5: LAN / Trusted
 - Everyday user devices. Allowed into Homelab / Servers, but not into Management.
-
----
 
 ## Traffic Between VLANs (summary)
 
@@ -47,8 +39,6 @@ The UDM Pro is the gateway and firewall for every VLAN.
 | Management → all | Administrative access only |
 
 Rules are listed in full on [Firewall](firewall.md).
-
----
 
 ## Lessons Learned
 

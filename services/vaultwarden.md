@@ -1,30 +1,19 @@
 # Vaultwarden
 
-> A self-hosted, Bitwarden-compatible password manager for the whole family. It replaced a commercial password manager in December 2026.
+A self-hosted, Bitwarden-compatible password manager for the whole family. It replaced a commercial password manager in December 2026.
 
-| | |
+| Item | Detail |
 |---|---|
-| **Runs on** | LXC `vaultwarden` (CT 127) on [Hogwarts](../compute/hogwarts.md): unprivileged Debian 13, Docker Compose |
-| **Access** | Tailnet only. No port forwards |
-| **Admin panel** | Turned off (no admin token is set) |
-| **Backups** | Three layers, nightly |
+| Runs on | LXC `vaultwarden` (CT 127) on [Hogwarts](../compute/hogwarts.md): unprivileged Debian 13, Docker Compose |
+| Access | Tailnet only. No port forwards |
+| Admin panel | Turned off (no admin token is set) |
+| Backups | Three layers, nightly |
 
-> [!NOTE]
-> A second instance (CT 120) exists on Death-Star. Retiring one is tracked in [Open Items](../operations/open-items.md).
-
----
+Note: A second instance (CT 120) exists on Death-Star. Retiring one is tracked in [Open Items](../operations/open-items.md).
 
 ## Design
 
 It holds every family password, so backups and HTTPS got more care here than anywhere else.
-
-```mermaid
-flowchart LR
-    away["Phone away"] -- tailnet --> serve["Tailscale Serve<br/>(in container)"]
-    homec["Device at home"] -- "AdGuard rewrite<br/>same hostname" --> caddy["Caddy on LAN IP<br/>(Tailscale cert)"]
-    serve --> vw["Vaultwarden<br/>localhost only"]
-    caddy --> vw
-```
 
 | Area | Design |
 |------|--------|
