@@ -1,6 +1,6 @@
 # Public Status Page
 
-My resume site has a [live status page](https://brandon-begley.github.io/Brandon-Begley/status.html) for the homelab's network and servers. GitHub Pages only serves static files, and I didn't want to open anything in the lab to the internet. So the lab pushes a sanitized snapshot out, and the page reads it.
+My resume site has a [live status page](https://brandon-begley.github.io/status.html) for the homelab's network and servers. GitHub Pages only serves static files, and I didn't want to open anything in the lab to the internet. So the lab pushes a sanitized snapshot out, and the page reads it.
 
 | Item | Detail |
 |------|--------|
