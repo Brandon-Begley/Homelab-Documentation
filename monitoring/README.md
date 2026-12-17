@@ -1,42 +1,52 @@
 # Monitoring & Alerting
 
-Three layers:
-1. **Metrics:** Prometheus and Grafana.
-2. **Availability:** Uptime Kuma.
-3. **Operational reports:** n8n (inventory, backups, storage, updates).
+> Four layers: **metrics** (Prometheus + Grafana), **availability** (Uptime Kuma), **operational reports** (n8n) and an **AI health watch** (Rocky).
 
-All alerts go to **Discord**.
+| Layer | Tool | Runs on | Alerts to |
+|-------|------|---------|-----------|
+| Metrics | Prometheus (CT 113) + Grafana (CT 112) | Hogwarts | — (dashboards) |
+| Availability | Uptime Kuma (CT 111) | MoServer | Discord + phone (via HA) |
+| Reports | n8n | automation-pi | Discord |
+| Health watch | Rocky | Death-Star | Phone (via HA) |
+
+The flow diagram is on [Architecture → Monitoring and Alert Flow](../architecture/README.md#monitoring-and-alert-flow).
 
 ---
 
 ## Prometheus + Grafana
 
-Prometheus (LXC 113) and Grafana (LXC 112) run on Hogwarts.
-
 | Exporter | Source | Used for |
 |----------|--------|----------|
-| node_exporter | Proxmox hosts | CPU, memory, disk, network ("Node Exporter Full" dashboard) |
-| UnPoller | UniFi Network | Clients, Wi-Fi channel load, device CPU, WAN latency/availability |
-| SNMP exporter | UDM Pro | WAN interface throughput (download/upload bitrate) |
+| node_exporter | Proxmox hosts | CPU, memory, disk, network |
+| UnPoller | UniFi Network | Clients, channel load, device CPU, WAN latency/availability |
+| SNMP exporter | UDM Pro + AP (**SNMPv3, SHA/AES**) | WAN interface throughput |
 
-Dashboards:
-- **Homelab Network Overview**: WAN throughput, latency, clients.
-- UnPoller's UniFi dashboards.
-- Node Exporter Full, per host. Single panels (CPU, RAM) are embedded in Homepage.
+**Dashboards:**
+- **Homelab Overview**: the org home dashboard, with an SNMP health row;
+- **Homelab Network Overview**;
+- UnPoller's UniFi dashboards (in a "Network" folder);
+- Node Exporter Full, per host. CPU/RAM panels are embedded in Homepage.
+
+Notes:
+- The Flex Mini has no SNMP.
+- Death-Star's node_exporter runs in Docker, so its network metrics show the container's interface, not the host NIC.
 
 ---
 
 ## Uptime Kuma
 
-Uptime Kuma (LXC 111, MoServer) runs HTTP/ping/port checks for every service, published on a status page.
+- About 33 service monitors in groups **Network · Servers · Home · Media · Apps · Monitoring**, all on the public status page.
+- A separate **Devices** group pings IoT gear (Echo Shows, cameras, plugs, lights).
+  - It's kept off the status page, so Rocky ignores it.
+  - Those devices got fixed IPs first, so the pings stay valid.
 
 | Output | Use |
 |--------|-----|
-| **Discord** notifications | Down/up alerts |
-| Home Assistant sensors (`*_status`, `*_response_time`) | Status dots and "X down" counters on the smart displays |
+| Discord + phone (via HA) | Down/up alerts |
+| HA sensors (`*_status`, `*_response_time`) | Status dots and "X down" counters on the displays |
 | Homepage widget | Up/down summary |
 
-Before a patch window, a **Maintenance** window is added in Uptime Kuma so the planned restarts don't flood Discord.
+Before a patch window, add a **Maintenance** window in Kuma so the planned restarts don't flood the alerts.
 
 ---
 
@@ -44,60 +54,43 @@ Before a patch window, a **Maintenance** window is added in Uptime Kuma so the p
 
 | Report | Schedule | Alerts on |
 |--------|----------|-----------|
-| Network inventory | Every 6 h | New clients, UniFi device changes |
-| Storage forecast | Daily 06:00 | A volume over 85% used, or forecast to fill (10% reserve) |
-| Backup audit | Daily 07:00 | Missing or stale backups (a failure is critical) |
+| Network inventory | Every 6 h | New clients, UniFi gear changes |
+| Storage forecast | Daily 06:00 | A volume over 85%, or forecast to fill (10% reserve) |
+| Backup audit | Daily 07:00 | Missing or stale backups (**critical**) |
 | Updates available | Mon 07:30 | Feeds the weekly summary |
-| Weekly infrastructure summary | Mon 08:00 | Five Discord cards: network, backups, storage, alerts, updates |
+| Weekly infrastructure summary | Mon 08:00 | Five Discord cards |
 
-See [Automation](../automation/README.md).
-
----
-
-## Alert Hygiene
-
-- Alerts have a **severity**, and repeats are suppressed for **24 hours**.
-- A workflow only posts for real when it is in live mode **and** its alert flag is on. Otherwise it posts a preview.
-- Inventory alerts fire on *new* things only. A missing phone isn't an incident.
+Details: [Automation](../automation/README.md)
 
 ---
 
 ## Rocky — AI Health Watch
 
-The Hermes agent on mo-ai ("Rocky") runs a **monitor-only** health script on its **own read-only credentials**:
-- Proxmox: a dedicated user whose custom role allows audit only;
-- UniFi: a separate API key, used by a script that only sends GET requests.
+A **monitor-only** script on [Rocky](../services/rocky-ai-agent.md), using its **own read-only** credentials.
 
-| Checked every 5 minutes | Alerts when |
-|-------------------------|-------------|
-| Proxmox nodes and storage | A node is offline, or storage is 85% or more used |
+| Checked every 5 min | Alerts when |
+|---------------------|-------------|
+| Proxmox nodes / storage | A node is offline, or storage is 85% or more used |
 | Proxmox guests | A guest that was running has stopped |
 | UniFi | A device is offline, or the WAN is down |
 | Prometheus | Any target has `up == 0` |
-| Uptime Kuma | A monitor on the public status page is down |
+| Uptime Kuma | A status-page monitor is down |
 | Home Assistant | Updates are pending, or a non-phone battery is under 15% |
 
-- A problem has to show up on **2 runs in a row** before it alerts.
-- The AI agent is only called when the state *changes*, so a quiet check costs nothing.
-- Alerts and a **daily 08:00 morning report** go to the phone through Home Assistant.
-- Kuma's own alerts and Rocky's summaries overlap for infrastructure outages. That duplication is **on purpose**.
+- A problem must show up on **2 runs in a row** before it alerts.
+- The AI agent runs only when state **changes**.
+- There's a **morning report** daily at 08:00.
 
 ---
 
-## Uptime Kuma Layout
+## Alert Hygiene
 
-- About 33 service monitors in groups: **Network, Servers, Home, Media, Apps, Monitoring**. All of them are on the public status page.
-- A separate **Devices** group pings IoT gear: Echo Shows, cameras, smart plugs, Govee lights and WLED.
-  - It's kept off the status page, so Rocky ignores it.
-  - Those devices got fixed IPs in UniFi first, so the pings stay valid.
-- Kuma also sends phone notifications through Home Assistant.
+- Alerts carry a **severity**, and repeats are suppressed for **24 hours**.
+- n8n workflows post for real only in live mode **and** with their alert flag on. Otherwise they post a preview.
+- Inventory alerts fire on *new* things only. A missing phone isn't an incident.
+- Kuma and Rocky overlap for infrastructure outages, **on purpose** ([DD-08](../architecture/design-decisions.md#dd-08-two-alert-paths-on-purpose)).
 
-Lesson: Uptime Kuma 2.0 has no REST API for editing monitors. Bulk changes were made directly in its SQLite database, with the service stopped and a backup taken first.
+## Lessons Learned
 
----
-
-## Prometheus Targets — Notes
-
-- The SNMP exporter uses **SNMPv3 (SHA/AES)** for the UDM Pro and the AP. The Flex Mini has no SNMP.
-- Grafana's home dashboard is a **Homelab Overview** with an SNMP health row. UnPoller's dashboards live in a "Network" folder.
-- Death-Star's node_exporter runs in Docker, so its network metrics show the *container's* interface, not the host NIC. That makes it of little use for diagnosing the USB NIC dropouts.
+- Uptime Kuma 2.0 has no REST API for editing monitors. Make bulk changes in its SQLite DB, with the service stopped and a backup taken.
+- When the UniFi API key rotates, update UnPoller's `.env` too.

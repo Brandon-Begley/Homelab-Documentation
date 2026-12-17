@@ -1,46 +1,51 @@
 # Remote Access — Tailscale
 
-Remote access uses **Tailscale** (WireGuard-based mesh VPN). No ports are forwarded on the gateway.
+> Remote access uses Tailscale, a WireGuard-based mesh VPN. No admin interface is port-forwarded on the gateway.
 
-| Where | How |
-|-------|-----|
-| `tailscale` LXC (CT 123) on MoServer | Tailscale node for reaching homelab services remotely |
-| automation-pi | **Tailscale Serve** publishes n8n (HTTPS) and the netboot.xyz admin UI to the tailnet only. Both apps listen only on localhost on the Pi. |
+| | |
+|---|---|
+| **Subnet router** | LXC `tailscale` (CT 123) on MoServer: routes to all 4 VLANs, plus an exit node |
+| **Per-app HTTPS** | Tailscale Serve inside app containers and on automation-pi |
+| **Tailnet DNS** | AdGuard Home, MagicDNS on |
+| **Fallback** | UniFi Teleport |
 
-## Why Tailscale Serve for n8n
-
-- n8n holds API credentials for UniFi, Proxmox and Discord. It should never be reachable from the LAN at large, let alone the internet.
-- Binding n8n to `127.0.0.1` and letting Tailscale Serve terminate HTTPS gives a valid certificate and identity-based access, without opening any port.
-
-## Operations Notes
-
-- Patch the `tailscale` container **while at home**. A failed update can cut off remote access.
-- Updating Tailscale is in the [Patch Runbook](../automation/patch-management.md#patch-runbook), with a check that n8n is still reachable through the tailnet afterwards.
+---
 
 ## Subnet Router and Exit Node
 
-- The `tailscale` LXC advertises routes to **all four VLANs** and is an **exit node**. Routes are approved, and key expiry is turned off for this node.
-- Subnet routing uses SNAT, so no UniFi firewall rules were needed.
-- **Split tunnel by default:** only homelab traffic goes over the tailnet unless the exit node is chosen. This works even on restrictive networks, which is why it was chosen over a WireGuard server on the UDM.
-- Tailnet DNS is **AdGuard**, with MagicDNS on.
+- Advertises routes to **all four VLANs** and acts as an **exit node**. Routes are approved, and key expiry is off for this node.
+- Subnet routing uses SNAT, so **no UniFi firewall rules** were needed.
+- **Split tunnel by default:** only homelab traffic goes over the tailnet unless the exit node is chosen.
+- Why not a WireGuard server on the UDM? Tailscale works from restrictive networks and needs no inbound port. See [DD-06](../architecture/design-decisions.md#dd-06-tailscale-instead-of-port-forwards-or-a-udm-vpn).
 
 ## Apps Published with Tailscale Serve
 
-Several apps run their own `tailscaled` inside their LXC and use **Tailscale Serve**. Each gets HTTPS with a real certificate, reachable from the tailnet only.
+These apps run their own `tailscaled` and get HTTPS with a real certificate, reachable from the tailnet only.
 
 | App | Pattern |
 |-----|---------|
-| Vaultwarden | Serve in the container. Caddy also serves the **same hostname** on the LAN with the Tailscale certificate, plus an AdGuard rewrite, so one URL works at home and away |
-| Fitness Hub | Serve in the container |
-| Black Barbell (dev app on RemoteCodeServer) | Release build on 443, live dev server on 8443 |
-| n8n, netboot.xyz admin | Serve on automation-pi (above) |
+| [Vaultwarden](../services/vaultwarden.md) | Serve in the container. Caddy also serves the **same hostname** on the LAN with the Tailscale certificate, and an AdGuard rewrite points the name there, so one URL works everywhere |
+| [Fitness Hub](../services/fitness-hub.md) | Serve in the container |
+| Black Barbell (dev app) | Release build on 443, live dev server on 8443 |
+| n8n, netboot.xyz admin | Serve on [automation-pi](../compute/automation-pi.md). Both apps listen on localhost only |
 
-Gotchas:
+**Why Serve for n8n:** n8n holds API credentials for UniFi, Proxmox and Discord, so it must never be reachable from the LAN at large. Binding it to `127.0.0.1` and letting Serve handle HTTPS gives a valid certificate and identity-based access without opening a port.
+
+---
+
+## Retired
+
+- A commercial VPN client route with a kill switch on the UDM (removed 2026-11-28).
+
+## Operations
+
+- Patch the `tailscale` container **only while at home**. A failed update can cut off remote access.
+- After updating, check that n8n is still reachable over the tailnet.
+
+## Lessons Learned
+
 - Unprivileged LXCs need `/dev/net/tun` passed through for `tailscaled`. Without it, use userspace networking.
-- A container can't reach its *own* tailnet IP. Test from a different node.
+- A container can't reach its **own** tailnet IP. Test from a different node.
 - `*.ts.net` names resolve only through MagicDNS. LAN clients that don't use the tailnet DNS need a local rewrite.
 
-## Retired / Fallback
-
-- A commercial VPN client route with a kill switch on the UDM was **removed** (2026-11-28).
-- UniFi **Teleport** stays enabled as a fallback path.
+**Related:** [DNS](dns.md) · [Firewall](firewall.md)
