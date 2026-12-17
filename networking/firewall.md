@@ -38,3 +38,18 @@ Firewalling happens in two layers:
 - Write the full UDM Pro rule set into this document, rule by rule.
 - Internet-only guest network.
 - Move toward zero-trust: per-service access through Tailscale ACLs.
+
+---
+
+## IoT Zone (as built)
+
+Until 2026-11-28, every VLAN sat in one "Internal" zone, so the VLANs gave no real isolation. A custom **IoT** zone now holds the IoT network. Everything not listed here is blocked by the zone default.
+
+| Allowed | Why |
+|---------|-----|
+| Trusted networks (LAN, Homelab, Management) → IoT | Control devices from phones and servers |
+| VPN / tailnet → IoT | The same, remotely |
+| IoT → AdGuard, **DNS only** | Name resolution |
+| IoT → Home Assistant | Devices report to Home Assistant, and Home Assistant drives them |
+| IoT → Plex, **media port only** | TV apps |
+| IoT → gaming PC, **Sunshine ports only** | Moonlight game streaming to the TV |

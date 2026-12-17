@@ -7,7 +7,7 @@ This section documents the physical hardware in the homelab.
 | Hostname | Model | Role |
 |----------|-------|------|
 | Hogwarts | (primary node) | Proxmox node: media, metrics, Docker apps |
-| Death-Star | (compute node) | Proxmox node: compute, AI, dev, game servers, Windows |
+| Death-Star | Laptop, Intel Core i7-13700H, 32 GB, docked (USB Ethernet) | Proxmox node: compute, AI, dev, game servers, Windows |
 | MoServer | [HP ProLiant MicroServer Gen10](hp-microserver-gen10.md) | Proxmox node: TrueNAS storage + core home services |
 | automation-pi | Raspberry Pi 4 (4 GB), Raspberry Pi OS Lite 64-bit, wired Ethernet | Docker host for n8n and netboot.xyz |
 

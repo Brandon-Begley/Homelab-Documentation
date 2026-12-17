@@ -9,6 +9,8 @@ Death-Star is the largest compute node (20 cores). It runs the AI agent, photo b
 | Property | Value |
 |----------|-------|
 | **Hostname** | Death-Star |
+| **Hardware** | Laptop (Intel Core i7-13700H: 14 cores / 20 threads, 32 GB RAM) in a docking station |
+| **Network** | The dock's USB Ethernet adapter (see [Reliability](#reliability)) |
 | **Hypervisor** | Proxmox VE 9.1 (cluster member; newest point release) |
 | **Network VLAN** | VLAN 20 (Homelab / Servers) |
 | **Management Access** | Web UI over HTTPS |
@@ -97,3 +99,41 @@ Earlier versions of this page listed **Mealie, Uptime Kuma, Prometheus + Grafana
 - Management traffic on VLAN 20
 - Guests are bridged onto VLAN 20
 - mo-ai's APIs are firewalled to the Home Assistant host only
+
+---
+
+## Reliability
+
+Death-Star is a laptop, and its network runs through the docking station's USB Ethernet adapter. That adapter is the node's weak point:
+- **2026-12-04:** the node came back after time offline. Immich, mo-ai and RemoteCodeServer were migrated onto it. Over the USB NIC, migration ran at about 30 MB/s.
+- **2026-12-10:** the node dropped out of the cluster at 05:10. Its link lights stayed on, but ARP to it failed, which looks like a hung USB NIC. All its guests went down with it. node_exporter showed the host idle with nothing unusual up to the last scrape. The root cause is unconfirmed until the host's kernel journal from that time is checked.
+
+Decisions and possible fixes:
+- Home Assistant, AdGuard, Tailscale and Uptime Kuma **stay on MoServer**, so core home services don't depend on this NIC.
+- Options: turn off USB autosuspend (`usbcore.autosuspend=-1`), turn off Energy-Efficient Ethernet, or replace the adapter with a better NIC.
+- UniFi showed about 95 "wired disconnects" for this host in a week. Most of them land on 17-minute multiples: they are idle-timeout artifacts, not real drops. Corosync's log is the better source for real link loss.
+
+---
+
+## More on mo-ai (Rocky)
+
+Beyond voice, the Hermes agent ("Rocky") also:
+- **Discord bot:** the same persona and memory in Discord.
+- **Home Assistant tools:** Rocky can read and control Home Assistant through a dedicated long-lived token. It also watches the front-door sensor for events.
+- **Assist:** Rocky is the preferred Home Assistant Assist pipeline, through an OpenAI-compatible conversation integration.
+- **Health watch:** a monitor-only health script that runs on its own read-only credentials. See [Monitoring → Rocky](../monitoring/README.md#rocky--ai-health-watch).
+
+Lesson: the gateway service was started by hand but never *enabled*, so it didn't come back after migration. Enable every unit you depend on.
+
+---
+
+## More on RemoteCodeServer
+
+- Used with **VS Code Remote-SSH**: key-based login, no passwordless sudo. Root tasks go through `pct exec` from the Proxmox host.
+- Hosts **Black Barbell Strength** (IronMind), a Flutter web app with a Supabase backend:
+  - the release build and the live dev server are both published to the tailnet with Tailscale Serve;
+  - Supabase has row-level security on every table, and the access grants were audited in December 2026.
+
+## More on Immich
+
+Immich uses GPU acceleration through `/dev/dri` passthrough. The device names are the same on Hogwarts and Death-Star, so the container moved between them without changes.

@@ -9,7 +9,11 @@ This document covers the Windows Server environment in the homelab.
 | Win-Serv-DC01 (DC01) | Death-Star (VM 103) | Windows Server VM | Domain controller: Active Directory, DNS |
 | Win11 | Death-Star (VM 101) | Windows 11 VM | Domain-joinable client / test machine |
 
-> **DC02:** the Homepage dashboard still has a DC02 tile, but there is no DC02 guest in the current Proxmox inventory. It needs to be rebuilt, or the tile removed.
+> **DC02 was retired on 2026-12-04.** MoServer was running out of memory (see [Proxmox → Incidents](proxmox.md#incidents)), and only one domain controller is needed for the lab. A final backup was taken before the VM was destroyed.
+>
+> Follow-up still to do:
+> - run AD metadata cleanup for DC02 on DC01, and confirm DC01 holds all FSMO roles;
+> - remove the DC02 tile from Homepage.
 
 ## Patching
 

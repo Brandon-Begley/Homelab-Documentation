@@ -59,3 +59,45 @@ See [Automation](../automation/README.md).
 - Alerts have a **severity**, and repeats are suppressed for **24 hours**.
 - A workflow only posts for real when it is in live mode **and** its alert flag is on. Otherwise it posts a preview.
 - Inventory alerts fire on *new* things only. A missing phone isn't an incident.
+
+---
+
+## Rocky — AI Health Watch
+
+The Hermes agent on mo-ai ("Rocky") runs a **monitor-only** health script on its **own read-only credentials**:
+- Proxmox: a dedicated user whose custom role allows audit only;
+- UniFi: a separate API key, used by a script that only sends GET requests.
+
+| Checked every 5 minutes | Alerts when |
+|-------------------------|-------------|
+| Proxmox nodes and storage | A node is offline, or storage is 85% or more used |
+| Proxmox guests | A guest that was running has stopped |
+| UniFi | A device is offline, or the WAN is down |
+| Prometheus | Any target has `up == 0` |
+| Uptime Kuma | A monitor on the public status page is down |
+| Home Assistant | Updates are pending, or a non-phone battery is under 15% |
+
+- A problem has to show up on **2 runs in a row** before it alerts.
+- The AI agent is only called when the state *changes*, so a quiet check costs nothing.
+- Alerts and a **daily 08:00 morning report** go to the phone through Home Assistant.
+- Kuma's own alerts and Rocky's summaries overlap for infrastructure outages. That duplication is **on purpose**.
+
+---
+
+## Uptime Kuma Layout
+
+- About 33 service monitors in groups: **Network, Servers, Home, Media, Apps, Monitoring**. All of them are on the public status page.
+- A separate **Devices** group pings IoT gear: Echo Shows, cameras, smart plugs, Govee lights and WLED.
+  - It's kept off the status page, so Rocky ignores it.
+  - Those devices got fixed IPs in UniFi first, so the pings stay valid.
+- Kuma also sends phone notifications through Home Assistant.
+
+Lesson: Uptime Kuma 2.0 has no REST API for editing monitors. Bulk changes were made directly in its SQLite database, with the service stopped and a backup taken first.
+
+---
+
+## Prometheus Targets — Notes
+
+- The SNMP exporter uses **SNMPv3 (SHA/AES)** for the UDM Pro and the AP. The Flex Mini has no SNMP.
+- Grafana's home dashboard is a **Homelab Overview** with an SNMP health row. UnPoller's dashboards live in a "Network" folder.
+- Death-Star's node_exporter runs in Docker, so its network metrics show the *container's* interface, not the host NIC. That makes it of little use for diagnosing the USB NIC dropouts.

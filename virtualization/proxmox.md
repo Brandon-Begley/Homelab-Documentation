@@ -126,3 +126,51 @@ Baseline on 2026-12-16: **2,864 pending packages, 1,532 of them security updates
 - If `apt dist-upgrade` ever offers to **remove** `proxmox-ve`, stop. The repositories are wrong.
 - A read-only `PVEAuditor` token is enough for inventory, backup auditing and storage reporting.
 - Container snapshots depend on the storage type. Check the snapshot button works *before* a patch window.
+
+---
+
+## Backup Jobs in Place
+
+Until a proper backup target exists, these jobs protect the most important guests:
+
+| Job | Guests | When | Retention | Off-node copy |
+|-----|--------|------|-----------|---------------|
+| `ha-nightly` | Home Assistant (119), family-apps (124), Fitness Hub (126) | 03:00 | keep-last 3, zstd, snapshot mode | Hogwarts pulls the newest dumps at 04:30 (keeps 2) |
+| `vaultwarden-nightly` | Vaultwarden (127) | 03:15 | keep-last 7 | Hogwarts copies the newest dump to MoServer at 03:45 (keeps 7) |
+| In-app | Vaultwarden SQLite (02:30, keep 14), Fitness Hub DB (02:45) | nightly | — | Included in the guest dumps above |
+
+Home Assistant's own backups used to go to Home Assistant Cloud. That subscription lapsed, so HA now keeps daily **local** backups only, and the VM dump above covers it off-node.
+
+---
+
+## Incidents
+
+### 2026-12-03: MoServer out of memory
+- **What happened:** the 16 GB host was overcommitted: a Windows DC (8 GB), Home Assistant (4 GB), TrueNAS (8 GB, fixed, ballooning off) plus several LXCs. Home Assistant's Supervisor hung, then the kernel's OOM killer killed the TrueNAS VM.
+- **Recovery:**
+  - rebooted Home Assistant cleanly;
+  - moved two LXCs (modysseus, PegaProx) to Hogwarts;
+  - left TrueNAS off for the time being. Its disks are passed through to MoServer, so it can't run on another node.
+- **Side effect:** Hogwarts' load average climbed while its CPU sat idle. That was a hard NFS mount to TrueNAS hanging.
+- **Lessons:**
+  - add up *fixed* RAM before adding a guest; a ZFS VM with ballooning off uses all of its RAM;
+  - hard NFS mounts hang their clients when the NAS goes away.
+
+### 2026-12-04: Rebalance
+- Death-Star came back online. Immich, mo-ai and RemoteCodeServer moved to it.
+- DC02 was destroyed after a final backup (see [Windows Servers](windows-servers.md)).
+- Core services stayed on MoServer.
+
+### 2026-12-10: Death-Star dropped out of the cluster
+The dock's USB NIC hung. See [Death-Star → Reliability](death-star.md#reliability).
+
+---
+
+## Repository Audit (2026-12-03)
+
+A read-only audit of every node and container found repository problems that must be fixed **before** any host upgrade:
+- **Ceph enterprise repo** enabled with no subscription, giving 401 errors.
+- A stray `pve-no-subscription.list` pointing at **bookworm** on trixie (PVE 9) hosts.
+- One node had the PVE enterprise repo enabled and **no** trixie no-subscription repo. PVE packages were invisible to apt, and apt would have swapped `zfsutils-linux` for Debian's build.
+
+Lesson: check everything in `/etc/apt/sources.list.d/` on every node, not just the main sources file.

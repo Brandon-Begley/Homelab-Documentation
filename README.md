@@ -67,6 +67,10 @@ A **UniFi Dream Machine Pro** routes and firewalls all VLANs. See [UniFi](networ
 - **Homepage** rebuilt with widgets for:
   - live WAN and Wi-Fi metrics (Prometheus/UnPoller);
   - Proxmox, Home Assistant, AdGuard and Uptime Kuma.
+- **Network audit and hardening (Nov 28):** IoT firewall zone, IPS in block mode, AdGuard replaced the dead Pi-hole as DNS, SNMPv3. See [UniFi](networking/unifi.md#audit-2026-11-28).
+- **Tailscale subnet router + exit node**, plus Tailscale Serve HTTPS for Vaultwarden, Fitness Hub and dev apps. See [Remote Access](networking/remote-access.md).
+- **Rocky health watch:** the Hermes AI agent checks Proxmox, UniFi, Prometheus, Uptime Kuma and Home Assistant every 5 minutes with its own read-only access. See [Monitoring](monitoring/README.md#rocky--ai-health-watch).
+- **Incidents written up:** MoServer running out of memory, the guest rebalance, and Death-Star dropping off the network. See [Proxmox → Incidents](virtualization/proxmox.md#incidents).
 - **Documentation corrected** to match the live cluster:
   - Homepage, AdGuard, Tailscale, Uptime Kuma and Home Assistant run on MoServer.
   - Immich runs on Death-Star.
