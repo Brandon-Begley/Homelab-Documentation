@@ -31,5 +31,5 @@ Notable changes, newest first. Incidents are linked where a change was a respons
 | 11-29 | Backups | `ha-nightly` job + off-node pull. HA Cloud backup agent removed |
 | 11-28 | Network | UniFi audit and hardening: IoT zone, IPS Notify & Block, SNMPv3, Smart Queues, client clean-up ([details](../networking/unifi.md#audit-2026-11-28)) |
 | 11-28 | DNS | AdGuard Home replaced the dead Pi-hole ([incident](incidents.md#2026-11-28-dns-pointing-at-a-dead-server)) |
-| 11-28 | Monitoring | UnPoller + SNMP exporter, UniFi Grafana dashboards, Uptime Kuma reorganized with phone alerts |
+| 11-28 | Monitoring | UnPoller + SNMP exporter, UniFi Grafana dashboards, Uptime Kuma reorganized with alerts |
 | 11-28 | Dashboards | Homepage rebuilt with live Prometheus, Proxmox and HA widgets. Secrets moved into an env file |

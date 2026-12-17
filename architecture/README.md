@@ -38,13 +38,13 @@ The full guest list is in the [Proxmox guest inventory](../compute/README.md#gue
 
 | Source | Collected by | Ends up in |
 |--------|--------------|------------|
-| UniFi API | UnPoller, n8n, Rocky | Prometheus, Grafana, Discord, phone |
+| UniFi API | UnPoller, n8n, Rocky | Prometheus, Grafana, Discord |
 | UDM Pro and AP (SNMPv3) | SNMP exporter | Prometheus, Grafana, Homepage |
 | Proxmox hosts | node_exporter | Prometheus, Grafana |
-| Proxmox API (read-only) | n8n, Rocky | Discord, phone |
-| Every service (HTTP, ping, port) | Uptime Kuma | Discord, phone, Home Assistant, Homepage |
+| Proxmox API (read-only) | n8n, Rocky | Discord |
+| Every service (HTTP, ping, port) | Uptime Kuma | Discord, Home Assistant, Homepage |
 
-Phone notifications go through Home Assistant. Infrastructure reports from n8n go to Discord. More detail: [Monitoring](../monitoring/README.md), [Automation](../automation/README.md), [Rocky](../services/rocky-ai-agent.md).
+All infrastructure alerts and reports go to Discord. Home Assistant phone notifications are kept for the house (presence, briefings, reminders). More detail: [Monitoring](../monitoring/README.md), [Automation](../automation/README.md), [Rocky](../services/rocky-ai-agent.md).
 
 ## Remote access
 

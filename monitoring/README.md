@@ -5,9 +5,9 @@ Four layers: **metrics** (Prometheus + Grafana), **availability** (Uptime Kuma),
 | Layer | Tool | Runs on | Alerts to |
 |-------|------|---------|-----------|
 | Metrics | Prometheus (CT 113) + Grafana (CT 112) | Hogwarts | — (dashboards) |
-| Availability | Uptime Kuma (CT 111) | MoServer | Discord + phone (via HA) |
+| Availability | Uptime Kuma (CT 111) | MoServer | Discord |
 | Reports | n8n | automation-pi | Discord |
-| Health watch | Rocky | Death-Star | Phone (via HA) |
+| Health watch | Rocky | Death-Star | Discord |
 
 How data and alerts flow between these tools is summarized in [Architecture](../architecture/README.md#monitoring-and-alerts).
 
@@ -38,7 +38,7 @@ Notes:
 
 | Output | Use |
 |--------|-----|
-| Discord + phone (via HA) | Down/up alerts |
+| Discord | Down/up alerts |
 | HA sensors (`*_status`, `*_response_time`) | Status dots and "X down" counters on the displays |
 | Homepage widget | Up/down summary |
 

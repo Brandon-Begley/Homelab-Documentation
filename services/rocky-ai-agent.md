@@ -5,7 +5,7 @@
 | Item | Detail |
 |---|---|
 | Runs on | LXC `mo-ai` (CT 117, Ubuntu 24.04) on [Death-Star](../compute/death-star.md) |
-| Interfaces | Home Assistant Assist · Echo Show voice · Discord · phone notifications |
+| Interfaces | Home Assistant Assist, Echo Show voice, Discord |
 | Persona / memory | Shared across every channel |
 | Exposure | APIs firewalled to loopback and the Home Assistant host only |
 
