@@ -6,7 +6,7 @@ This repo is public, so host IPs, credentials, remote-access hostnames and perso
 
 Last updated: 2026-12-16
 
-![Network topology](diagrams/network-topology.svg)
+![Network topology](diagrams/homelab-network-2026-12.svg)
 
 ## Summary
 

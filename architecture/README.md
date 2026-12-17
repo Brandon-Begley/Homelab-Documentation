@@ -2,7 +2,7 @@
 
 How the homelab fits together: the network, where each service runs, and how monitoring, remote access and the smart home are wired up.
 
-![Network topology](../diagrams/network-topology.svg)
+![Network topology](../diagrams/homelab-network-2026-12.svg)
 
 ## Layers
 
