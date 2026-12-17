@@ -5,7 +5,7 @@ A UniFi network split into four VLANs by trust level. AdGuard Home handles DNS, 
 | Item | Detail |
 |---|---|
 | Gateway | UniFi Dream Machine Pro: routing, firewall, the only DHCP server, IPS, controller |
-| WAN | AT&T fiber (~950 Mbps symmetric), Smart Queues on |
+| WAN | AT&T fiber, Smart Queues on |
 | VLANs | Management · Homelab / Servers · IoT · LAN / Trusted |
 | DNS | AdGuard Home (LXC on MoServer) |
 | Remote access | Tailscale subnet router + Serve |

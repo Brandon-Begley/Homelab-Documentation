@@ -15,11 +15,11 @@ The storage node, and home of the "always-on" services: DNS, remote access, upti
 |---:|---------|------|---------|
 | 109 | Homepage | LXC | [Homepage](../services/homepage/README.md) |
 | 111 | Uptime Kuma | LXC | [Monitoring](../monitoring/README.md#uptime-kuma) |
-| 119 | Home Assistant OS | VM | [Home Assistant](../services/home-assistant.md) |
+| 119 | Home Assistant OS | VM | [Home Assistant](../home-assistant/README.md) |
 | 121 | AdGuard Home | LXC | [DNS](../networking/dns.md) |
 | 122 | TrueNAS | VM | [TrueNAS](truenas.md) |
 | 123 | Tailscale | LXC | [Remote Access](../networking/remote-access.md) |
-| 124 | family-apps | LXC (Docker) | Baby Buddy. See [Home Assistant → Family](../services/home-assistant.md#family-baby-buddy) |
+| 124 | family-apps | LXC (Docker) | Baby Buddy. See [Home Assistant → Family](../home-assistant/family-and-baby.md) |
 | 126 | Fitness Hub | LXC (Docker) | [Fitness Hub](../services/fitness-hub.md) |
 
 ## Capacity

@@ -44,9 +44,9 @@ From the live cluster on 2026-12-16, read by n8n with a read-only audit token.
 | 114 | Ubuntu | VM | Death-Star | General-purpose Linux VM |
 | 115 | modysseus | LXC | Hogwarts | AI/LLM service (Odysseus) |
 | 116 | pegaprox | LXC | Hogwarts | Proxmox management UI |
-| 117 | mo-ai | LXC | Death-Star | [Rocky](../services/rocky-ai-agent.md) (Hermes agent) |
+| 117 | mo-ai | LXC | Death-Star | [Hermes](../services/hermes-ai-agent.md) (Hermes agent) |
 | 118 | RemoteCodeServer | LXC | Death-Star | Dev environment |
-| 119 | homeassistant | VM | MoServer | [Home Assistant OS](../services/home-assistant.md) |
+| 119 | homeassistant | VM | MoServer | [Home Assistant OS](../home-assistant/README.md) |
 | 120 | vaultwarden | LXC | Death-Star | Password manager (instance 1) |
 | 121 | adguard | LXC | MoServer | [DNS](../networking/dns.md) |
 | 122 | truenas | VM | MoServer | [ZFS NAS](truenas.md) |
@@ -62,7 +62,7 @@ Note: There are two Vaultwarden instances (120 and 127). Retiring one is tracked
 | Identity | Role | Used by |
 |----------|------|---------|
 | `n8n-audit@pve` (API token) | `PVEAuditor` on `/` | Backup audit, storage forecast, guest inventory |
-| Rocky's monitoring user (API token) | Custom audit-only role | [Rocky health watch](../monitoring/README.md#rocky-ai-health-watch) |
+| Hermes monitoring user (API token) | Custom audit-only role | [Hermes health watch](../monitoring/README.md#hermes-health-watch) |
 | Homepage dashboard (API token) | `PVEAuditor` | Node widgets |
 
 None of these tokens can start, stop, change or delete anything. Unused accounts are removed (one was deleted on 2026-12-04).

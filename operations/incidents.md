@@ -4,7 +4,7 @@ Post-incident reviews, written up the way they would be at work: impact, timelin
 
 | Date | Incident | Impact | Status |
 |------|----------|--------|--------|
-| [2026-12-10](#2026-12-10-death-star-drops-out-of-the-cluster) | Death-Star drops out of the cluster | Immich, Rocky, dev env down | Root cause open |
+| [2026-12-10](#2026-12-10-death-star-drops-out-of-the-cluster) | Death-Star drops out of the cluster | Immich, Hermes, dev env down | Root cause open |
 | [2026-12-10](#2026-12-10-govee-lights-unavailable) | Govee lights unavailable | All Govee lights in HA | Resolved |
 | [2026-12-03](#2026-12-03-moserver-out-of-memory) | MoServer out of memory | HA hung, TrueNAS killed | Resolved, follow-ups open |
 | [2026-12-03](#2026-12-03-proxmox-repository-audit) | Proxmox repository audit | None (found before an upgrade) | Fix pending |
@@ -15,8 +15,8 @@ Post-incident reviews, written up the way they would be at work: impact, timelin
 
 | Item | Detail |
 |---|---|
-| Impact | Death-Star and its guests (Immich, mo-ai/Rocky, RemoteCodeServer) went down. Quorum held at 2 of 3 |
-| Detected by | Corosync lost the node at 05:10. Uptime Kuma and Rocky alerted |
+| Impact | Death-Star and its guests (Immich, mo-ai/Hermes, RemoteCodeServer) went down. Quorum held at 2 of 3 |
+| Detected by | Corosync lost the node at 05:10. Uptime Kuma and Hermes alerted |
 | Cause | Most likely the dock's USB NIC hung: link lights stayed on, but ARP to the host failed. **Unconfirmed** until the host's kernel journal is checked |
 
 **Timeline:** 12-04 through 12-09, a few 1–2 s corosync blips → 12-10 05:10, node lost → physical replug/reboot needed.

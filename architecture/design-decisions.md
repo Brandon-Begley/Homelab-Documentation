@@ -46,15 +46,15 @@ Short decision records: the choice, the reasons for it, and what it costs. Each 
 
 ### DD-07 Read-only credentials for all automation
 - n8n uses a view-only UniFi key, a `PVEAuditor` Proxmox token and SSH keys that can run only one command.
-- Rocky has **its own** audit-only Proxmox role and a separate UniFi key, used by a script that only sends GET requests.
+- Hermes has **its own** audit-only Proxmox role and a separate UniFi key, used by a script that only sends GET requests.
 - **Why:** if any of these credentials leaks, nobody can use it to change the infrastructure.
 
 ### DD-08 Two alert paths, on purpose
-- Uptime Kuma alerts directly. Rocky sends summarized alerts that include Kuma's status-page monitors.
+- Uptime Kuma alerts directly. Hermes sends summarized alerts that include Kuma's status-page monitors.
 - **Accepted cost:** infrastructure outages produce duplicate alerts. The upside is that if one path breaks, the other still gets through.
 
 ### DD-09 A fully self-hosted voice assistant
-- **Why:** Home Assistant Cloud speech needs a subscription, and the OpenAI API is billed separately from ChatGPT plans. So the wake word runs on the device, and speech-to-text, the conversation agent and text-to-speech all run on [Rocky](../services/rocky-ai-agent.md). There is no per-use cost.
+- **Why:** Home Assistant Cloud speech needs a subscription, and the OpenAI API is billed separately from ChatGPT plans. So the wake word runs on the device, and speech-to-text, the conversation agent and text-to-speech all run on [Hermes](../services/hermes-ai-agent.md). There is no per-use cost.
 
 ### DD-10 One domain controller
 - DC02 was retired on 2026-12-04. The lab needs only one DC, and the RAM went back to MoServer. A second DC is still a "planned topic" for practicing redundancy.

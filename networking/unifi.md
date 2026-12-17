@@ -43,7 +43,7 @@ Baseline on 2026-12-16 (from the n8n inventory): **3 UniFi devices, 23 wired cli
 | n8n "Network inventory" | Devices and clients, compared with the last snapshot | Every 6 h |
 | UnPoller | Site, device, radio and client metrics → Prometheus | Continuously |
 | SNMP exporter | UDM Pro / AP interface counters (WAN throughput) | Continuously |
-| Rocky health watch | Device state and WAN, with its own key and a GET-only script | Every 5 min |
+| Hermes health watch | Device state and WAN, with its own key and a GET-only script | Every 5 min |
 
 Inventory alerts fire on **new clients** or **gear changes**. A client that disappears doesn't alert, because phones and laptops would make that noise constantly.
 

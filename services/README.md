@@ -6,14 +6,14 @@ Every app in the lab, where it runs and how it's deployed. Infrastructure servic
 
 | Service | What it does | Host | Deploy | Page |
 |---------|--------------|------|--------|------|
-| Home Assistant OS | Smart-home hub, dashboards, local voice | MoServer | VM | [Home Assistant](home-assistant.md) |
-| Rocky (Hermes agent) | AI agent: voice, Discord, homelab health watch | Death-Star | LXC | [Rocky](rocky-ai-agent.md) |
+| Home Assistant OS | Smart-home hub, dashboards, local voice | MoServer | VM | [Home Assistant](../home-assistant/README.md) |
+| Hermes (mo-ai) | AI agent: voice, Discord, homelab health watch | Death-Star | LXC | [Hermes](hermes-ai-agent.md) |
 | Plex + *arr + Tautulli | Media server, automation, stats | Hogwarts | LXC + Docker | [Media Stack](media-stack.md) |
 | Fitness Hub | Self-built powerlifting + nutrition app | MoServer | LXC + Docker | [Fitness Hub](fitness-hub.md) |
 | Vaultwarden | Family password manager | Hogwarts | LXC + Docker | [Vaultwarden](vaultwarden.md) |
 | Mealie | Recipes, meal plans, shopping lists | Hogwarts | LXC (native) | [Mealie](mealie.md) |
 | Immich | Photo and video backup | Death-Star | LXC (native) | [Immich](immich.md) |
-| Baby Buddy | Baby tracking | MoServer | LXC + Docker | [Home Assistant → Family](home-assistant.md#family-baby-buddy) |
+| Baby Buddy | Baby tracking | MoServer | LXC + Docker | [Home Assistant → Family](../home-assistant/family-and-baby.md) |
 | Homepage | Homelab dashboard | MoServer | LXC (native) | [Homepage](homepage/README.md) |
 | AMP | Game servers (Minecraft, Satisfactory) | Death-Star | LXC | [Death-Star](../compute/death-star.md) |
 | RemoteCodeServer | Dev environment (Black Barbell app) | Death-Star | LXC | [Death-Star](../compute/death-star.md#remotecodeserver) |

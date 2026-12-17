@@ -26,7 +26,7 @@ It started as a dedicated NAS. Today it also runs the always-on home services, s
 
 | Device | Role | Notes |
 |--------|------|-------|
-| UniFi Dream Machine Pro | Gateway, firewall, inter-VLAN routing, DHCP, controller | WAN: AT&T fiber (~950 Mbps symmetric) |
+| UniFi Dream Machine Pro | Gateway, firewall, inter-VLAN routing, DHCP, controller | WAN: AT&T fiber |
 | UniFi Switch Flex Mini | Access switch | No SNMP support |
 | UniFi U7 Lite | Wi-Fi 7 access point | Powered by a PoE injector, because the UDM's ports don't supply PoE |
 
@@ -39,9 +39,9 @@ See [UniFi](../networking/unifi.md).
 | ESP32-C3 (ESPHome) | Bluetooth proxy for BLE sensors | Replaced a faulty ESP32-WROOM board |
 | Govee H5075 (several) | BLE temperature/humidity: server room and reptile enclosures | |
 | Govee H5123 | BLE door sensor | |
-| Amazon Echo Show 5 (1st gen) | Unlocked, LineageOS 18.1, voice + display satellite | [Home Assistant](../services/home-assistant.md#echo-show-5-lineageos--view-assist) |
-| Amazon Echo Show 8 (1st gen) | Stock firmware, full-screen family dashboard | [Home Assistant](../services/home-assistant.md#echo-show-8-family-hub-dashboard) |
-| Wyze Cam v3 (×2) | Cameras | [Home Assistant](../services/home-assistant.md#devices) |
+| Amazon Echo Show 5 (1st gen) | Unlocked, LineageOS 18.1, voice + display satellite | [Home Assistant](../home-assistant/displays.md#echo-show-5-lineageos-and-view-assist) |
+| Amazon Echo Show 8 (1st gen) | Stock firmware, full-screen family dashboard | [Home Assistant](../home-assistant/displays.md#echo-show-8-family-hub) |
+| Wyze Cam v3 (×2) | Cameras | [Home Assistant](../home-assistant/README.md#devices) |
 | Wyze plugs | Includes the reptile UVB and heat lamps | |
 | Govee lights, WLED controllers | Lighting | |
 | TCL Fire TV | Media, controlled over ADB | |

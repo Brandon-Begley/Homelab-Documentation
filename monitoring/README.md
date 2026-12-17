@@ -1,13 +1,13 @@
 # Monitoring & Alerting
 
-Four layers: **metrics** (Prometheus + Grafana), **availability** (Uptime Kuma), **operational reports** (n8n) and an **AI health watch** (Rocky).
+Four layers: **metrics** (Prometheus + Grafana), **availability** (Uptime Kuma), **operational reports** (n8n) and an **AI health watch** (Hermes).
 
 | Layer | Tool | Runs on | Alerts to |
 |-------|------|---------|-----------|
 | Metrics | Prometheus (CT 113) + Grafana (CT 112) | Hogwarts | — (dashboards) |
 | Availability | Uptime Kuma (CT 111) | MoServer | Discord |
 | Reports | n8n | automation-pi | Discord |
-| Health watch | Rocky | Death-Star | Discord |
+| Health watch | Hermes | Death-Star | Discord |
 
 How data and alerts flow between these tools is summarized in [Architecture](../architecture/README.md#monitoring-and-alerts).
 
@@ -33,7 +33,7 @@ Notes:
 
 - About 33 service monitors in groups **Network · Servers · Home · Media · Apps · Monitoring**, all on the public status page.
 - A separate **Devices** group pings IoT gear (Echo Shows, cameras, plugs, lights).
-  - It's kept off the status page, so Rocky ignores it.
+  - It's kept off the status page, so Hermes ignores it.
   - Those devices got fixed IPs first, so the pings stay valid.
 
 | Output | Use |
@@ -56,9 +56,9 @@ Before a patch window, add a **Maintenance** window in Kuma so the planned resta
 
 Details: [Automation](../automation/README.md)
 
-## Rocky: AI Health Watch
+## Hermes Health Watch
 
-A **monitor-only** script on [Rocky](../services/rocky-ai-agent.md), using its **own read-only** credentials.
+A **monitor-only** script on [Hermes](../services/hermes-ai-agent.md), using its **own read-only** credentials.
 
 | Checked every 5 min | Alerts when |
 |---------------------|-------------|
@@ -78,7 +78,7 @@ A **monitor-only** script on [Rocky](../services/rocky-ai-agent.md), using its *
 - Alerts carry a **severity**, and repeats are suppressed for **24 hours**.
 - n8n workflows post for real only in live mode **and** with their alert flag on. Otherwise they post a preview.
 - Inventory alerts fire on *new* things only. A missing phone isn't an incident.
-- Kuma and Rocky overlap for infrastructure outages, **on purpose** ([DD-08](../architecture/design-decisions.md#dd-08-two-alert-paths-on-purpose)).
+- Kuma and Hermes overlap for infrastructure outages, **on purpose** ([DD-08](../architecture/design-decisions.md#dd-08-two-alert-paths-on-purpose)).
 
 ## Lessons Learned
 

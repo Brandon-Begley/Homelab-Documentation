@@ -1,6 +1,6 @@
-# Homelab Documentation
+# Fortress of DOOM Homelab
 
-Documentation for my homelab: a three-node Proxmox cluster, a segmented UniFi network, self-hosted apps and a Home Assistant smart home. I keep it up to date the way I would at work, with runbooks, incident write-ups and a changelog.
+Documentation for my homelab: a three-node Proxmox cluster, a segmented UniFi network, self-hosted apps, and a Home Assistant setup our family uses every day. I keep it up to date the way I would at work, with runbooks, incident write-ups and a changelog.
 
 This repo is public, so host IPs, credentials, remote-access hostnames and personal details are left out.
 
@@ -16,10 +16,19 @@ Last updated: 2026-12-16
 | Network | UniFi Dream Machine Pro, four VLANs, IoT firewall zone, IPS in block mode |
 | DNS | AdGuard Home with DNS-over-HTTPS upstreams |
 | Storage | TrueNAS on ZFS mirrors (disk passthrough), plus an OpenMediaVault VM |
-| Remote access | Tailscale subnet router and Tailscale Serve, with no admin interfaces exposed to the internet |
-| Monitoring | Prometheus, Grafana, UnPoller, SNMPv3, Uptime Kuma, n8n reports |
-| Smart home | Home Assistant with local voice control and two converted Echo Show displays |
+| Remote access | Tailscale subnet router and Tailscale Serve. The only port forward is Plex |
+| Monitoring | Prometheus, Grafana, UnPoller, SNMPv3, Uptime Kuma, n8n reports to Discord |
+| Smart home | Home Assistant with family and fitness dashboards, local voice control and two converted Echo Shows |
 | Own projects | Fitness Hub (training and nutrition app), Black Barbell (Flutter app) |
+
+## Home Assistant
+
+Most of the lab exists to feed Home Assistant, so it has its own section:
+
+- [Overview](home-assistant/README.md): setup, dashboards, automations, notifications, voice
+- [Family and baby](home-assistant/family-and-baby.md): how Baby Buddy and the Family dashboard replaced our baby-tracker app
+- [Fitness](home-assistant/fitness.md): how Fitness Hub, Hevy, Cronometer and Mealie come together for my training
+- [Displays](home-assistant/displays.md): an Echo Show 5 running LineageOS and an Echo Show 8 family hub
 
 ## Contents
 
@@ -33,7 +42,7 @@ Last updated: 2026-12-16
 - [Hardware](hardware/README.md)
 - Networking: [overview](networking/README.md), [VLANs](networking/vlans.md), [UniFi](networking/unifi.md), [firewall](networking/firewall.md), [DNS](networking/dns.md), [remote access](networking/remote-access.md), [PXE boot](networking/pxe-netboot.md)
 - Compute: [Proxmox cluster](compute/README.md), [Hogwarts](compute/hogwarts.md), [Death-Star](compute/death-star.md), [MoServer](compute/moserver.md), [automation-pi](compute/automation-pi.md), [TrueNAS](compute/truenas.md), [Windows servers](compute/windows-servers.md)
-- Services: [catalog](services/README.md), [Home Assistant](services/home-assistant.md), [Rocky AI agent](services/rocky-ai-agent.md), [media stack](services/media-stack.md), [Fitness Hub](services/fitness-hub.md), [Vaultwarden](services/vaultwarden.md), [Mealie](services/mealie.md), [Immich](services/immich.md), [Homepage](services/homepage/README.md), [Docker](services/docker.md)
+- Services: [catalog](services/README.md), [Hermes AI agent (mo-ai)](services/hermes-ai-agent.md), [media stack](services/media-stack.md), [Fitness Hub](services/fitness-hub.md), [Vaultwarden](services/vaultwarden.md), [Mealie](services/mealie.md), [Immich](services/immich.md), [Homepage](services/homepage/README.md), [Docker](services/docker.md)
 - [Monitoring](monitoring/README.md)
 - [Automation (n8n)](automation/README.md)
 
@@ -48,3 +57,4 @@ Last updated: 2026-12-16
 - Automation gets read-only access: view-only API keys, audit-only Proxmox roles and SSH keys limited to one command.
 - Back up before changing anything, change one thing at a time, and keep a way to roll back.
 - Remote access goes through Tailscale. Admin interfaces listen on localhost or the tailnet only.
+- Build for the people who live here. If my wife won't use a feature on her phone, it isn't done.

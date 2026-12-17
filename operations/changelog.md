@@ -6,6 +6,8 @@ Notable changes, newest first. Incidents are linked where a change was a respons
 
 | Date | Area | Change |
 |------|------|--------|
+| 12-16 | Docs | Home Assistant section added (family and baby, fitness, displays). VLAN IDs corrected to 2/3/4/5. Diagram redrawn |
+| 12-16 | Network | Confirmed Plex is the only port forward (qBittorrent forward off) |
 | 12-16 | Docs | Docs restructured into Architecture / Reference / Operations. Guest placement corrected from the live inventory |
 | 12-16 | Patching | First live weekly update report: 3 hosts, 18 containers, 22 Docker apps |
 | 12-16 | Automation | n8n workflows live: inventory, storage forecast, backup audit, weekly summary, update report |
@@ -15,8 +17,8 @@ Notable changes, newest first. Incidents are linked where a change was a respons
 | 12-09 | Smart home | 06:30 morning briefing, Notification Inbox, second-parent briefing |
 | 12-06 | Smart home | Wyze cameras moved to a maintained bridge fork. Fire TV app launching via ADB script. Care reminders |
 | 12-05 | Services | Vaultwarden deployed (three-layer backups, tailnet HTTPS + LAN Caddy) |
-| 12-04 | Monitoring | Rocky health watch (5-minute checks, morning report). Uptime Kuma "Devices" group |
-| 12-04 | Smart home | Rocky became the Assist conversation agent. Home Assistant tools for Rocky |
+| 12-04 | Monitoring | Hermes health watch (5-minute checks, morning report). Uptime Kuma "Devices" group |
+| 12-04 | Smart home | Hermes became the Assist conversation agent. Home Assistant tools for Hermes |
 | 12-04 | Compute | Death-Star back online. Immich, mo-ai and RemoteCodeServer moved there. DC02 retired |
 | 12-03 | Compute | MoServer OOM ([incident](incidents.md#2026-12-03-moserver-out-of-memory)). Proxmox repo audit |
 | 12-03 | Services | Fitness Hub v0.1 → v0.12 over the following week (powerlifting, nutrition, HA integration) |

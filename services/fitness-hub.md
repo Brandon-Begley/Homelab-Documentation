@@ -22,6 +22,8 @@ A **self-built** powerlifting and nutrition app that works alongside the Hevy wo
 
 ## Home Assistant Integration
 
+How this fits into the day is on [Home Assistant: Fitness](../home-assistant/fitness.md). The technical side:
+
 - About 43+ entities through **MQTT discovery**: PRs, total, bodyweight, weekly volume, next meet, nutrition.
 - Notification blueprints: workout recap, weigh-in reminder, protein check, weekly reports.
 - Feeds a **morning-briefing** sensor used in the 06:30 phone briefing.

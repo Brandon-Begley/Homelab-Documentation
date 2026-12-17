@@ -19,7 +19,7 @@ The biggest compute node. It runs the AI agent, photo backup, dev tools, game se
 | 104 | Jedi-Archives-OMV | VM | OpenMediaVault NAS, more shared storage alongside TrueNAS |
 | 110 | Immich | LXC | [Immich](../services/immich.md) |
 | 114 | Ubuntu | VM | General-purpose Linux VM |
-| 117 | mo-ai | LXC | [Rocky AI Agent](../services/rocky-ai-agent.md) |
+| 117 | mo-ai | LXC | [Hermes AI Agent](../services/hermes-ai-agent.md) |
 | 118 | RemoteCodeServer | LXC | Dev environment (below) |
 | 120 | Vaultwarden | LXC | Instance 1. See [Open Items](../operations/open-items.md) |
 

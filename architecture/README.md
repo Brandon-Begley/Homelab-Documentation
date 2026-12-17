@@ -14,7 +14,7 @@ How the homelab fits together: the network, where each service runs, and how mon
 | Compute | Proxmox VE 9.1 cluster with three nodes, plus a Raspberry Pi 4 | [Compute](../compute/README.md) |
 | Storage | TrueNAS (ZFS mirrors, disk passthrough) and OpenMediaVault | [TrueNAS](../compute/truenas.md) |
 | Apps | LXCs with native installs or Docker (Dockge); VMs for appliance OSes and Windows | [Services](../services/README.md) |
-| Monitoring | Prometheus and Grafana, Uptime Kuma, n8n reports, Rocky health checks | [Monitoring](../monitoring/README.md) |
+| Monitoring | Prometheus and Grafana, Uptime Kuma, n8n reports, Hermes health checks | [Monitoring](../monitoring/README.md) |
 | Remote access | Tailscale subnet router, exit node and Serve | [Remote access](../networking/remote-access.md) |
 
 ## Where services run
@@ -22,7 +22,7 @@ How the homelab fits together: the network, where each service runs, and how mon
 | Host | Role | Services |
 |------|------|----------|
 | Hogwarts | Media, metrics, apps | Plex and the *arr stack, Tautulli, Prometheus, Grafana, Dockge (UnPoller, SNMP exporter, Ryot), Mealie, Vaultwarden, PegaProx |
-| Death-Star | AI, dev, Windows | Immich, mo-ai (Rocky agent), RemoteCodeServer, AMP game servers, DC01, Win11, OpenMediaVault |
+| Death-Star | AI, dev, Windows | Immich, mo-ai (Hermes agent), RemoteCodeServer, AMP game servers, DC01, Win11, OpenMediaVault |
 | MoServer | Storage and core home services | TrueNAS, Home Assistant OS, AdGuard Home, Tailscale, Uptime Kuma, Homepage, Fitness Hub, family-apps |
 | automation-pi | Automation | n8n, netboot.xyz |
 
@@ -38,13 +38,13 @@ The full guest list is in the [Proxmox guest inventory](../compute/README.md#gue
 
 | Source | Collected by | Ends up in |
 |--------|--------------|------------|
-| UniFi API | UnPoller, n8n, Rocky | Prometheus, Grafana, Discord |
+| UniFi API | UnPoller, n8n, Hermes | Prometheus, Grafana, Discord |
 | UDM Pro and AP (SNMPv3) | SNMP exporter | Prometheus, Grafana, Homepage |
 | Proxmox hosts | node_exporter | Prometheus, Grafana |
-| Proxmox API (read-only) | n8n, Rocky | Discord |
+| Proxmox API (read-only) | n8n, Hermes | Discord |
 | Every service (HTTP, ping, port) | Uptime Kuma | Discord, Home Assistant, Homepage |
 
-All infrastructure alerts and reports go to Discord. Home Assistant phone notifications are kept for the house (presence, briefings, reminders). More detail: [Monitoring](../monitoring/README.md), [Automation](../automation/README.md), [Rocky](../services/rocky-ai-agent.md).
+All infrastructure alerts and reports go to Discord. Home Assistant phone notifications are kept for the house (presence, briefings, reminders). More detail: [Monitoring](../monitoring/README.md), [Automation](../automation/README.md), [Hermes](../services/hermes-ai-agent.md).
 
 ## Remote access
 
@@ -58,8 +58,8 @@ More detail: [Remote access](../networking/remote-access.md).
 ## Smart home
 
 - Devices sit on the IoT VLAN and talk to Home Assistant. They can't reach the other servers.
-- The Echo Show 5 does wake-word detection on the device. Speech-to-text, the conversation agent and text-to-speech all run on Rocky (Hermes agent) on Death-Star.
+- The Echo Show 5 does wake-word detection on the device. Speech-to-text, the conversation agent and text-to-speech all run on Hermes (mo-ai) on Death-Star.
 - Fitness Hub publishes to Home Assistant over MQTT. Baby Buddy, Mealie, Tautulli and Immich feed it through integrations.
 - The displays can't reach the photo or media servers directly, so Home Assistant proxies every image they show.
 
-More detail: [Home Assistant](../services/home-assistant.md), [firewall](../networking/firewall.md).
+More detail: [Home Assistant](../home-assistant/README.md), [firewall](../networking/firewall.md).
